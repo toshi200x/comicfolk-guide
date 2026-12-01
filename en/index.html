@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="alternate" hreflang="ja" href="https://toshi200x.github.io/comicfolk-guide/">
+<title>ComicFolk User Guide</title>
+<meta name="description" content="A screenshot-based guide to the ComicFolk manga viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&display=swap">
+<style>
+/* レイアウト: 1段組みの読みもの。章ごとに「手順の文章 → 画面写真の列」を交互に置く。写真はスマホ枠で囲む */
+:root {
+  --bg: #f4f5fa;
+  --surface: #ffffff;
+  --ink: #1b2033;
+  --muted: #5b6178;
+  --line: #dde0ec;
+  --accent: #46558f;
+  --accent-soft: #e4e7f5;
+  --mark: #d6453c;
+  --tip-bg: #eef6ee;
+  --tip-line: #6aa86f;
+  --warn-bg: #fbf1e4;
+  --warn-line: #d08a2c;
+  --phone: #22273a;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141c; --surface: #1b1e29; --ink: #e7e9f2; --muted: #a2a8bf; --line: #2e3344;
+    --accent: #a5b2ec; --accent-soft: #262c45; --mark: #f07a70;
+    --tip-bg: #18261b; --tip-line: #6fb675; --warn-bg: #2b2216; --warn-line: #e0a24c; --phone: #050609;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141c; --surface: #1b1e29; --ink: #e7e9f2; --muted: #a2a8bf; --line: #2e3344;
+  --accent: #a5b2ec; --accent-soft: #262c45; --mark: #f07a70;
+  --tip-bg: #18261b; --tip-line: #6fb675; --warn-bg: #2b2216; --warn-line: #e0a24c; --phone: #050609;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.85;
+  padding-inline: 16px; padding-block: 0 64px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+header.hero { padding-block: 40px 28px; border-bottom: 1px solid var(--line); }
+.hero .lang { float: right; font-size: 13px; }
+.hero .app { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(30px, 7vw, 42px); line-height: 1.3; margin: 6px 0 12px; text-wrap: balance; }
+.hero p { margin: 0; color: var(--muted); max-width: 36em; }
+
+nav.toc { margin-block: 28px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+nav.toc h2 { font-size: 14px; letter-spacing: .1em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+nav.toc ol { margin: 0; padding-left: 1.6em; columns: 2 15em; column-gap: 2em; }
+nav.toc li { break-inside: avoid; padding-block: 2px; }
+nav.toc a { text-decoration: none; color: var(--ink); }
+nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+section.chapter { padding-top: 40px; scroll-margin-top: 8px; }
+section.chapter > h2 {
+  font-family: var(--font-display); font-size: clamp(24px, 5.2vw, 30px); line-height: 1.35;
+  margin: 0 0 6px; text-wrap: balance; display: flex; align-items: baseline; gap: 12px;
+}
+section.chapter > h2 .no { font-size: .62em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 12px; flex: none; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+h3 { font-size: 19px; margin: 32px 0 6px; scroll-margin-top: 8px; text-wrap: balance; }
+p { margin: 10px 0; }
+ol.steps { padding-left: 1.5em; margin: 10px 0; }
+ol.steps li { padding-block: 3px; }
+ul { padding-left: 1.4em; }
+b.ui { font-weight: 700; color: var(--ink); background: var(--accent-soft); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+kbd { font-family: var(--font-mono); font-size: .9em; background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--accent-soft); border-radius: 5px; padding: 1px 5px; word-break: break-all; }
+
+.shots { display: flex; gap: 18px; overflow-x: auto; padding: 14px 2px 10px; margin: 6px 0; scroll-snap-type: x mandatory; }
+.shots figure { margin: 0; flex: 0 0 auto; width: min(240px, 62vw); scroll-snap-align: start; }
+.shots.wide figure { width: min(100%, 720px); }
+.phone { display: block; border-radius: 22px; padding: 7px; background: var(--phone); box-shadow: 0 6px 18px rgba(20, 24, 40, .16); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 16px; background: #fff; }
+.pc { display: block; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
+.pc img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 13.5px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+figcaption b { color: var(--ink); }
+
+.legend { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.legend li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: start; }
+.num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mark); color: #fff; font-size: 13px; font-weight: 700; margin-top: 4px; }
+
+.note { border-left: 4px solid var(--tip-line); background: var(--tip-bg); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 14px 0; }
+.note.warn { border-left-color: var(--warn-line); background: var(--warn-bg); }
+.note strong { display: block; font-size: 14px; letter-spacing: .04em; }
+
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; background: var(--surface); border-radius: 10px; overflow: hidden; font-size: 14.5px; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--accent-soft); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+
+details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; margin: 10px 0; }
+details.faq summary { cursor: pointer; font-weight: 700; padding-block: 10px; }
+details.faq[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+
+.top-link { display: inline-block; margin-top: 18px; font-size: 13px; color: var(--muted); }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+/* 英語は語が長いので、ボタン名を行の途中で折り返せるようにする */
+b.ui { white-space: normal; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="hero" id="top">
+  <a class="lang" href="../" hreflang="ja">日本語</a>
+  <div class="app">COMICFOLK</div>
+  <h1>User Guide</h1>
+  <p>ComicFolk lets you read manga stored on your NAS, PC or cloud storage without downloading it first. This guide walks you through everything with screenshots, from adding a bookshelf to reading settings and AI features.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <h2>CONTENTS</h2>
+  <ol>
+    <li><a href="#start">Getting around</a></li>
+    <li><a href="#shelf">Adding a bookshelf</a></li>
+    <li><a href="#browse">Finding books</a></li>
+    <li><a href="#read">Reading</a></li>
+    <li><a href="#adjust">Easier reading</a></li>
+    <li><a href="#panel">Panel Mode &amp; 4-Koma Mode</a></li>
+    <li><a href="#organize">Tags, history &amp; bookmarks</a></li>
+    <li><a href="#manage">Organizing books &amp; shortcuts</a></li>
+    <li><a href="#offline">Reading offline</a></li>
+    <li><a href="#server">Home server (CFSP)</a></li>
+    <li><a href="#ai">AI features</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#faq">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="chapter" id="start">
+  <h2><span class="no">1</span>Getting around</h2>
+  <p class="lead">Five tabs run along the bottom of the screen. Tap a tab to switch to it from anywhere.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Tab</th><th>What it does</th></tr>
+    <tr><td>Bookshelf</td><td>Open the servers and folders you've added, find books and read them.</td></tr>
+    <tr><td>History &amp; Bookmarks</td><td>Books you've read recently and pages you've bookmarked. Tap one to pick up where you left off.</td></tr>
+    <tr><td>Tags</td><td>Books grouped by the tags you've made, such as "Favorites".</td></tr>
+    <tr><td>Offline</td><td>Books downloaded to your device, and books cached ahead automatically.</td></tr>
+    <tr><td>Settings</td><td>App-wide settings for display, reading, data use, AI and more.</td></tr>
+  </table></div>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/03_shelves.webp" alt="The bookshelf list" loading="lazy"></span><figcaption>The bookshelf list. A sample bookshelf (<b>ComicFolk ガイド（サンプル）</b>, in Japanese) is included so you can try reading right away. Tap <b>?</b> at the top right to open this guide.</figcaption></figure>
+    <figure><span class="phone"><img src="img/05_grid3.webp" alt="A bookshelf shown as a grid" loading="lazy"></span><figcaption>An open bookshelf. Works are shown with their covers.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="chapter" id="shelf">
+  <h2><span class="no">2</span>Adding a bookshelf</h2>
+  <p class="lead">Add the place where your manga is stored as a "bookshelf". Choose the type that matches where your files are.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>Best for</th><th>What you enter</th></tr>
+    <tr><td>ComicFolk Protocol server (CFSP)</td><td>A PC at home. The fastest option, with the most features (<a href="#server">chapter 10</a>)</td><td>Just scan a QR code</td></tr>
+    <tr><td>SMB</td><td>A NAS or a Windows shared folder</td><td>IP address, user ID, password, share name</td></tr>
+    <tr><td>WebDAV</td><td>A NAS or cloud service that supports WebDAV</td><td>URL, user ID, password</td></tr>
+    <tr><td>Google Drive</td><td>Google Drive</td><td>Sign in with your Google account</td></tr>
+    <tr><td>Local folder</td><td>Your phone's storage or SD card</td><td>Just pick a folder</td></tr>
+  </table></div>
+  <ol class="steps">
+    <li>On the <b class="ui">Bookshelf</b> tab, tap <b class="ui">＋ Add new</b>.</li>
+    <li>Choose the type of storage.</li>
+    <li>Fill in the fields and tap <b class="ui">Save</b>. The bookshelf is added to the list.</li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/01_add_menu.webp" alt="The Add new menu" loading="lazy"></span><figcaption>Choose the type of storage.</figcaption></figure>
+    <figure><span class="phone"><img src="img/02_cfsp_form_empty.webp" alt="Adding a CFSP server" loading="lazy"></span><figcaption>Adding a CFSP server. Tap <b>Scan QR code</b> and scan the QR code in the admin panel on your PC; the address and token are filled in for you.</figcaption></figure>
+    <figure><span class="phone"><img src="img/02b_smb_form.webp" alt="Adding an SMB connection" loading="lazy"></span><figcaption>Adding an SMB (NAS) connection. For the share name, enter the name of the shared folder on your NAS (e.g. <code>manga</code>).</figcaption></figure>
+    <figure><span class="phone"><img src="img/03_shelves.webp" alt="The bookshelf list with a server added" loading="lazy"></span><figcaption>The server has been added. Tap its name to open it, or ✏️ to edit its settings.</figcaption></figure>
+  </div>
+  <h3>Use it at home and on the go without switching settings</h3>
+  <p>A bookshelf can have several connections. For example, add both your home LAN address and a VPN address (such as Tailscale), and the app automatically picks the fastest one that works wherever you are. Add them with <b class="ui">Add connection</b> at the bottom of the bookshelf's settings.</p>
+</section>
+
+<!-- 3 -->
+<section class="chapter" id="browse">
+  <h2><span class="no">3</span>Finding books</h2>
+  <p class="lead">An open bookshelf lists folders (works) and books (volumes). The buttons at the top change how they're shown.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/05_grid3.webp" alt="A bookshelf with the top buttons numbered" loading="lazy"></span><figcaption>The buttons at the top. The numbers match the list below.</figcaption></figure>
+  </div>
+  <ul class="legend">
+    <li><span class="num">1</span><span><b>Search</b> — Find items in the current folder by name.</span></li>
+    <li><span class="num">2</span><span><b>Sort</b> — Sort by volume, title, date, random or stars. Remembered for each folder.</span></li>
+    <li><span class="num">3</span><span><b>View</b> — Switch between list and grid. In grid view, each tap changes the number of columns.</span></li>
+    <li><span class="num">4</span><span><b>Display options</b> — Choose whether to show titles, reading status, stars and file counts.</span></li>
+    <li><span class="num">5</span><span><b>Menu</b> — Tag, fetch thumbnails, get work info, "Read something (random pick)" and more.</span></li>
+  </ul>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/09_sort.webp" alt="The sort menu" loading="lazy"></span><figcaption>② Sort.</figcaption></figure>
+    <figure><span class="phone"><img src="img/10_display_options.webp" alt="The display options menu" loading="lazy"></span><figcaption>④ Display options.</figcaption></figure>
+    <figure><span class="phone"><img src="img/04_folder_menu.webp" alt="The bookshelf menu" loading="lazy"></span><figcaption>⑤ Menu.</figcaption></figure>
+    <figure><span class="phone"><img src="img/10b_search.webp" alt="Search results" loading="lazy"></span><figcaption>① Search. Here, searching for "4".</figcaption></figure>
+  </div>
+  <h3>Titles and Authors</h3>
+  <p>Switch with <b class="ui">Titles</b> and <b class="ui">Authors</b> at the top. In Authors, tap an author to see only their works. Author names are read automatically from folder names in the form <code>[Author] Title</code>.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/08_authors.webp" alt="The author list" loading="lazy"></span><figcaption>The author list.</figcaption></figure>
+    <figure><span class="phone"><img src="img/11_filelist.webp" alt="A work's folder opened" loading="lazy"></span><figcaption>Open a work to see its volumes. Volume numbers are read automatically from file names.</figcaption></figure>
+  </div>
+  <h3>Reading status marks</h3>
+  <p>The circle at the top right of a cover shows its reading status: ⚪ unread, 🟢 in progress, 🔴 completed. Long-press a book to change it by hand.</p>
+</section>
+
+<!-- 4 -->
+<section class="chapter" id="read">
+  <h2><span class="no">4</span>Reading</h2>
+  <p class="lead">Tap a book to open it. If you stopped partway through before, you're asked whether to resume or start over.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/24_resume_dialog.webp" alt="Asking whether to resume" loading="lazy"></span><figcaption>Resume or start over. With a CFSP server, you can even continue from where you stopped on another device.</figcaption></figure>
+    <figure><span class="phone"><img src="img/14_tapzones.webp" alt="Where to tap on the screen" loading="lazy"></span><figcaption>What each part of the screen does (for right-bound books).</figcaption></figure>
+    <figure><span class="phone"><img src="img/14b_viewer_curl.webp" alt="A page being turned" loading="lazy"></span><figcaption>You can also swipe to turn pages. "Page Curl", which bends the page like paper, is the default.</figcaption></figure>
+  </div>
+  <h3>Turning pages</h3>
+  <ul>
+    <li><b>Tap</b>: In right-bound books, tap the left side for the next page and the right side for the previous page. Tap the middle to show the menu.</li>
+    <li><b>Swipe</b>: In right-bound books, swipe from left to right for the next page.</li>
+    <li><b>Volume keys</b>: When turned on in settings, volume down goes to the next page and volume up to the previous one.</li>
+  </ul>
+  <p>For left-bound books (American comics, books with horizontal text and so on), left and right are reversed. You can change the binding direction in <a href="#adjust">Display settings</a>.</p>
+  <h3>The menu</h3>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/15_viewer_menu.webp" alt="The viewer menu" loading="lazy"></span><figcaption>The menu that appears when you tap the middle.</figcaption></figure>
+  </div>
+  <ul class="legend">
+    <li><span class="num">1</span><span><b>Close</b> — Close the book and go back to the list.</span></li>
+    <li><span class="num">2</span><span><b>Prev / Next</b> — Open the previous or next volume.</span></li>
+    <li><span class="num">3</span><span><b>Display settings</b> — Reading settings such as page turning and margin cut (<a href="#adjust">chapter 5</a>).</span></li>
+    <li><span class="num">4</span><span><b>Page navigation</b> — Thumbnails of nearby pages; tap one to jump there. Drag the slider below to move further.</span></li>
+  </ul>
+  <h3>When you finish</h3>
+  <p>Go past the last page and you're asked whether to open the next volume. When you finish the last volume, <b class="ui">Finished reading</b> appears and you can rate the work with stars. Stars can be used for sorting the bookshelf and in the Tags tab.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/30_completed.webp" alt="Asking whether to open the next book" loading="lazy"></span><figcaption>Choose whether to go on to the next volume or close the book.</figcaption></figure>
+    <figure><span class="phone"><img src="img/31_completed_last.webp" alt="Finished reading, with a star rating" loading="lazy"></span><figcaption>After finishing the last volume. Tap the stars to rate it.</figcaption></figure>
+    <figure><span class="phone"><img src="img/32_filelist_after.webp" alt="A work with a rating" loading="lazy"></span><figcaption>Your rating also appears on the work's screen, where you can change it.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="chapter" id="adjust">
+  <h2><span class="no">5</span>Easier reading</h2>
+  <p class="lead">Open <b class="ui">Display settings</b> from the ⋮ at the top right of the viewer menu. Margin cut and image correction are remembered for each book.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/16_viewer_settings1.webp" alt="Display settings, top" loading="lazy"></span><figcaption>Display settings (top).</figcaption></figure>
+    <figure><span class="phone"><img src="img/16_viewer_settings2.webp" alt="Display settings, bottom" loading="lazy"></span><figcaption>Display settings (bottom). The bookmark and download buttons are here too.</figcaption></figure>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Setting</th><th>What it does</th></tr>
+    <tr><td>Night mode</td><td>Dims the screen. Adjust the darkness with the slider.</td></tr>
+    <tr><td>Binding direction</td><td>Switch between right-bound (Japanese manga) and left-bound.</td></tr>
+    <tr><td>Page turn effect</td><td>Choose from Page Curl, 3D flip, Roll, Horizontal scroll, Vertical scroll or None.</td></tr>
+    <tr><td>Split spread images in half</td><td>In portrait, shows images that contain two pages one half at a time.</td></tr>
+    <tr><td>Auto-spread</td><td>In landscape, shows two single-page images side by side as a spread.</td></tr>
+    <tr><td>Auto Panel Split, 4-Koma Mode</td><td>Read panel by panel in a vertical column (<a href="#panel">chapter 6</a>).</td></tr>
+    <tr><td>Turn pages with volume keys</td><td>Turn pages with the volume keys. While on, you can't change the volume inside the viewer.</td></tr>
+    <tr><td>Image correction, Apply margin cut</td><td>Explained below.</td></tr>
+  </table></div>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/19_flip_effects.webp" alt="The list of page turn effects" loading="lazy"></span><figcaption>Choosing a page turn effect.</figcaption></figure>
+    <figure><span class="phone"><img src="img/20_night_on.webp" alt="Night mode settings" loading="lazy"></span><figcaption>Turn on Night mode and a darkness slider appears.</figcaption></figure>
+  </div>
+
+  <h3 id="crop">Margin cut</h3>
+  <p>Cuts off the white margins of scanned books so the artwork appears larger.</p>
+  <ol class="steps">
+    <li>Turn on <b class="ui">Apply margin cut</b> and tap <b class="ui">✂️ Adjust cut range</b>.</li>
+    <li>Drag the red borders to set how much to cut.</li>
+    <li>Turn on <b class="ui">Auto adjust</b> to find and cut the margins of each page automatically. Choose Low, Medium or High.</li>
+    <li>Tap <b class="ui">Save</b>.</li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/18_crop_adjust.webp" alt="Adjusting the margin cut" loading="lazy"></span><figcaption>Drag the red borders to adjust by hand.</figcaption></figure>
+    <figure><span class="phone"><img src="img/18_crop_auto.webp" alt="Auto adjust turned on" loading="lazy"></span><figcaption>With Auto adjust turned on.</figcaption></figure>
+    <figure><span class="phone"><img src="img/18c_crop_result.webp" alt="The page with its margins cut" loading="lazy"></span><figcaption>The margins are gone and the artwork is larger.</figcaption></figure>
+  </div>
+
+  <h3 id="correction">Image correction</h3>
+  <p>Deepens faded blacks in scans and whitens yellowed paper. Turn on <b class="ui">Image correction</b> and tap <b class="ui">Adjust correction</b> to adjust it while comparing before and after.</p>
+  <ul>
+    <li><b>Auto</b>: Analyzes each page and adjusts its brightness automatically. Choose Low, Medium or High.</li>
+    <li><b>Manual</b>: Set brightness, contrast, gamma, black level, white level, color temperature and saturation yourself.</li>
+  </ul>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/22_correction_dialog.webp" alt="Automatic image correction" loading="lazy"></span><figcaption>Drag the line in the middle to compare before and after.</figcaption></figure>
+    <figure><span class="phone"><img src="img/22b_correction_manual.webp" alt="Manual image correction" loading="lazy"></span><figcaption>Manual correction.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="chapter" id="panel">
+  <h2><span class="no">6</span>Panel Mode &amp; 4-Koma Mode</h2>
+  <p class="lead">Modes that line panels up vertically so you can scroll through them, which is easier to read on a small phone screen.</p>
+  <h3>Auto Panel Split (Panel Mode)</h3>
+  <p>Turn on <b class="ui">Auto Panel Split (Vertical Reading)</b> in Display settings, and AI finds the panels on each page and lines them up vertically. You can choose the panel size (S, M, L) and background color (White, Black).</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/23_panel_on_settings.webp" alt="Panel Mode settings" loading="lazy"></span><figcaption>When it's on, the panel size and background color settings appear.</figcaption></figure>
+    <figure><span class="phone"><img src="img/25_panel_mode.webp" alt="Reading in Panel Mode" loading="lazy"></span><figcaption>Side-by-side panels are split up too, and lined up vertically in reading order (right to left).</figcaption></figure>
+    <figure><span class="phone"><img src="img/25b_panel_mode.webp" alt="Scrolling in Panel Mode" loading="lazy"></span><figcaption>Scroll up and down to read on. You can keep reading straight across page breaks.</figcaption></figure>
+  </div>
+  <div class="note"><strong>Tip</strong>Long-press the screen in Panel Mode to go back to the normal view of the page you were reading. Because AI analyzes the artwork, panels may take a little while to appear on older phones.</div>
+  <h3>4-Koma Mode</h3>
+  <p>Splits pages with two columns of 4-koma (four-panel) strips into single strips and lines them up vertically. Pages that aren't 4-koma (covers, title pages and so on) are shown whole.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/26_yonkoma_page.webp" alt="A 4-koma page shown as is" loading="lazy"></span><figcaption>The normal view. One page holds two columns of 4-koma strips.</figcaption></figure>
+    <figure><span class="phone"><img src="img/27_yonkoma_mode.webp" alt="The page in 4-Koma Mode" loading="lazy"></span><figcaption>4-Koma Mode. Read one strip at a time, top to bottom.</figcaption></figure>
+    <figure><span class="phone"><img src="img/28_yonkoma_longpress.webp" alt="The long-press menu in 4-Koma Mode" loading="lazy"></span><figcaption>Long-press a page to choose whether to split it.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="chapter" id="organize">
+  <h2><span class="no">7</span>Tags, history &amp; bookmarks</h2>
+  <h3>Build your own shelves with tags</h3>
+  <p>Make tags with any names you like, such as "Favorites", "To read" or "Recommended", and add them to works or books. A book can have as many tags as you want.</p>
+  <ol class="steps">
+    <li>Long-press a work or book and tap <b class="ui">🏷️ Tag</b> (while reading, you can also use <b class="ui">Tag</b> in Display settings).</li>
+    <li>Check the tags to add and tap <b class="ui">OK</b>. Make a new tag with <b class="ui">+ Create new tag</b>.</li>
+    <li>Open the <b class="ui">Tags</b> tab to see books grouped by tag. Tap a tag name at the top, or swipe left and right, to switch.</li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/12b_folder_longpress.webp" alt="The menu for a long-pressed work" loading="lazy"></span><figcaption>A long-pressed work.</figcaption></figure>
+    <figure><span class="phone"><img src="img/33_tag_picker.webp" alt="Selecting tags" loading="lazy"></span><figcaption>Check the tags to add.</figcaption></figure>
+    <figure><span class="phone"><img src="img/34_tag_create.webp" alt="Creating a new tag" loading="lazy"></span><figcaption>Enter a name for the new tag.</figcaption></figure>
+    <figure><span class="phone"><img src="img/35_tags.webp" alt="The Tags tab" loading="lazy"></span><figcaption>The Tags tab. Tag names run along the top.</figcaption></figure>
+  </div>
+  <ul class="legend">
+    <li><span class="num">1</span><span><b>＋</b> — Create a new tag.</span></li>
+    <li><span class="num">2</span><span><b>Manage tags</b> — Reorder, rename or delete tags.</span></li>
+  </ul>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/36_tag_sort.webp" alt="Sorting within a tag" loading="lazy"></span><figcaption>Within a tag, sort by date tagged, title, stars or random.</figcaption></figure>
+    <figure><span class="phone"><img src="img/37_tag_manage_menu.webp" alt="The Manage tags menu" loading="lazy"></span><figcaption>The Manage tags menu.</figcaption></figure>
+    <figure><span class="phone"><img src="img/38_tag_reorder.webp" alt="Reordering tags" loading="lazy"></span><figcaption>Drag ☰ to change the order of the tags.</figcaption></figure>
+  </div>
+  <div class="note"><strong>Tags on CFSP server books</strong>Tags you add to books on a CFSP server are also saved on the server, so the same tags show up on your other devices connected to that server.</div>
+
+  <h3>History</h3>
+  <p><b class="ui">History</b> on the <b class="ui">History &amp; Bookmarks</b> tab lists the books you've read, newest first. Tap one to open it at the page where you stopped. Tapping 🗑 removes it from the history list, but its reading status and the page you were on are kept.</p>
+  <h3>Bookmarks</h3>
+  <p>While reading, tap <b class="ui">🔖 Add bookmark</b> in Display settings to remember the page. Tap it in the <b class="ui">Bookmarks</b> list to open that page.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/29_bookmark_toast.webp" alt="A bookmark added" loading="lazy"></span><figcaption>A bookmark has been added.</figcaption></figure>
+    <figure><span class="phone"><img src="img/39_history.webp" alt="The history list" loading="lazy"></span><figcaption>History. The volume and the page you were on are shown on the right.</figcaption></figure>
+    <figure><span class="phone"><img src="img/40_bookmarks.webp" alt="The bookmark list" loading="lazy"></span><figcaption>The bookmark list.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="chapter" id="manage">
+  <h2><span class="no">8</span>Organizing books &amp; shortcuts</h2>
+  <p class="lead">Long-press a book or folder to get a menu for organizing it.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/12_file_longpress.webp" alt="The menu for a long-pressed book" loading="lazy"></span><figcaption>A long-pressed book (volume).</figcaption></figure>
+    <figure><span class="phone"><img src="img/12b_folder_longpress.webp" alt="The menu for a long-pressed folder" loading="lazy"></span><figcaption>A long-pressed folder (work).</figcaption></figure>
+  </div>
+  <h3>Make your own cover (thumbnail)</h3>
+  <p>If you don't like a cover in the list, you can crop any part of a page you're reading and use it as the cover.</p>
+  <ol class="steps">
+    <li><span class="num">1</span><span>Open the page you want to use and tap the middle of the screen to show the menu. Open <b class="ui">⋮</b> (Display settings) at the top right and tap <b class="ui">📚 Use this image as the thumbnail</b>.</span></li>
+    <li><span class="num">2</span><span>Drag the dots on the edges of the red frame to set the area to crop. <b class="ui">🔄 Rotate 90°</b> changes the orientation, and <b class="ui">📐 Guide size</b> sets the frame's aspect ratio to a common manga paperback size. <b class="ui">📋 Copied image</b> uses an image you copied in another app.</span></li>
+    <li><span class="num">3</span><span>Choose where to use it. <b class="ui">File thumbnail</b> is the cover of that volume, and <b class="ui">folder thumbnail</b> is the cover of the work (the folder containing the volumes). You can choose both.</span></li>
+    <li><span class="num">4</span><span>Tap <b class="ui">Save</b> and the cover in the list changes.</span></li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/63_thumb_button.webp" alt="The Use this image as the thumbnail button" loading="lazy"></span><figcaption>It's near the bottom of Display settings.</figcaption></figure>
+    <figure><span class="phone"><img src="img/64_thumb_crop.webp" alt="Cropping a thumbnail" loading="lazy"></span><figcaption>① Set the area with the frame, ② choose where to use it, and ③ save.</figcaption></figure>
+    <figure><span class="phone"><img src="img/65_thumb_result.webp" alt="The work list with the new cover" loading="lazy"></span><figcaption>The work's cover is now the cropped artwork.</figcaption></figure>
+  </div>
+  <div class="note"><strong>Tip</strong>Long-press a book and tap <b class="ui">🖼 Set this thumbnail as the folder's</b> to use that volume's cover for the whole work. Long-press a folder and tap <b class="ui">⬆️ Apply thumbnail to parent folder too</b> to use its cover for the folder above as well. To undo, long-press and tap <b class="ui">🗑 Delete file thumbnail</b> (or <b class="ui">🗑 Delete folder thumbnail</b> for a folder). <b class="ui">Rebuild thumbnails</b> on a CFSP server doesn't change covers you made yourself.</div>
+  <h3 id="shortcut">Split a complete set into volumes (shortcuts)</h3>
+  <p>Some books are a single archive (such as a zip) containing a separate archive for each volume, like "Vol. 1 - 3". With these, you have to pick a volume every time you open the book, and you can't track reading status or save them offline volume by volume.</p>
+  <p>A <b>shortcut</b> puts a volume inside the set on the list as if it were an ordinary book. The original archive stays as it is; nothing is split or copied.</p>
+  <ol class="steps">
+    <li><span class="num">1</span><span>Tap the set to see the volumes inside it, and open the volume you want a shortcut for.</span></li>
+    <li><span class="num">2</span><span>Tap the middle of the screen to show the menu, then tap <b class="ui">Create shortcut</b> in <b class="ui">⋮</b> (Display settings) at the top right. This button only appears while you're reading a volume inside a set.</span></li>
+    <li><span class="num">3</span><span>Back in the list, a volume marked 🔗 has been added next to the set. Do the same for the other volumes.</span></li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/67_sc_inner_list.webp" alt="The volumes inside a set" loading="lazy"></span><figcaption>Opening a set shows the volumes inside it.</figcaption></figure>
+    <figure><span class="phone"><img src="img/68_sc_create.webp" alt="The Create shortcut button" loading="lazy"></span><figcaption>While reading a volume, tap <b>Create shortcut</b> in Display settings.</figcaption></figure>
+    <figure><span class="phone"><img src="img/69_sc_list.webp" alt="A list with shortcuts" loading="lazy"></span><figcaption>Vols. 1–3 marked 🔗 are shortcuts. Tap one to open that volume directly.</figcaption></figure>
+    <figure><span class="phone"><img src="img/71_sc_open.webp" alt="A volume opened from a shortcut" loading="lazy"></span><figcaption>Opened from a shortcut, with no need to pick the volume.</figcaption></figure>
+  </div>
+  <h3>What you can do with shortcuts</h3>
+  <p>Shortcuts work almost exactly like ordinary books. Long-press one for these options:</p>
+  <ul>
+    <li>Reading status for each volume (Unread, In progress, Completed), tags, volume info and cover (thumbnail)</li>
+    <li><b class="ui">📥 Offline download</b>: save individual volumes from a set that can't be saved as a whole.</li>
+    <li><b class="ui">Delete shortcut</b>: removes only the shortcut from the list. The original archive is not deleted.</li>
+  </ul>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/70_sc_longpress.webp" alt="The menu for a long-pressed shortcut" loading="lazy"></span><figcaption>① Save each volume offline, and ② delete the shortcut when you no longer need it.</figcaption></figure>
+    <figure><span class="phone"><img src="img/72_sc_offline.webp" alt="The Offline tab with a saved shortcut volume" loading="lazy"></span><figcaption>Saved volumes appear in the Offline tab just like ordinary books.</figcaption></figure>
+  </div>
+  <div class="note"><strong>Handy when…</strong>you want to track how far you've read, volume by volume, in a work you downloaded as a complete set; or you want to save just a few volumes from a set to your phone before a trip. Shortcuts made on a CFSP server are saved on the server, so they also appear on your other devices connected to it (with other bookshelf types, they appear only on the device where you made them).</div>
+  <h3>Other organizing</h3>
+  <div class="table-wrap"><table>
+    <tr><th>To…</th><th>Do this</th></tr>
+    <tr><td>Change reading status</td><td>Long-press a book and choose Unread, In progress or Completed. To change all books in a folder at once, use <b class="ui">Set status for all files</b> in the menu.</td></tr>
+    <tr><td>Fix how the volume is shown</td><td>Long-press a book and tap <b class="ui">🔢 Edit volume info</b>. Choose a single volume, a range (e.g. Vols. 1–3) or free text (such as a side story).</td></tr>
+    <tr><td>Fix the title or author</td><td>Long-press a folder and tap <b class="ui">✏️ Edit title</b>. <b class="ui">Reset to auto-detect</b> undoes your changes.</td></tr>
+    <tr><td>Make covers for books without one</td><td><b class="ui">Fetch thumbnails</b> in the menu. On a CFSP server, <b class="ui">Rebuild thumbnails</b> has the server rebuild them all at once.</td></tr>
+    <tr><td>Hide books you don't want to see</td><td>Long-press and tap <b class="ui">🙈 Hide this file</b> (or folder). <b class="ui">Show hidden files</b> in the menu shows them again so you can unhide them.</td></tr>
+    <tr><td>Fix a book that loads incorrectly</td><td>Long-press and tap <b class="ui">🧹 Clear cache and history</b>. The book is loaded again.</td></tr>
+  </table></div>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/06_regen_dialog.webp" alt="Rebuilding thumbnails" loading="lazy"></span><figcaption>Rebuilding thumbnails on a CFSP server. Subfolders can be included too.</figcaption></figure>
+    <figure><span class="phone"><img src="img/07_regen_progress.webp" alt="Rebuild progress" loading="lazy"></span><figcaption>Progress is shown. The server keeps going even if you close it.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="chapter" id="offline">
+  <h2><span class="no">9</span>Reading offline</h2>
+  <p class="lead">Save books to your device so you can read them on the train or in airplane mode.</p>
+  <h3>Manual download</h3>
+  <p>Long-press a book and tap <b class="ui">📥 Offline download</b>. While reading, you can also use the same button in Display settings. Downloads run in the background. Saved books appear in the <b class="ui">Offline</b> tab; delete them with 🗑.</p>
+  <h3>Smart cache</h3>
+  <p>Turn on <b class="ui">Smart cache</b> in a folder's menu, and while you read books in that folder, the next volumes are saved ahead of time automatically. Handy for long series you read straight through.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/41_download_started.webp" alt="A download started" loading="lazy"></span><figcaption>A download has started.</figcaption></figure>
+    <figure><span class="phone"><img src="img/43_offline.webp" alt="The Offline tab" loading="lazy"></span><figcaption>The Offline tab. Tap <b>Smart cache</b> at the top to see the books saved automatically.</figcaption></figure>
+    <figure><span class="phone"><img src="img/44_smartcache_folders.webp" alt="Folders with smart cache turned on" loading="lazy"></span><figcaption>Folders with smart cache turned on.</figcaption></figure>
+  </div>
+  <div class="note"><strong>Saving data</strong>Turn on the <b class="ui">… on Wi-Fi only</b> options in Settings, and downloads and smart cache run only while you're on Wi-Fi.</div>
+  <div class="note warn"><strong>Books that can't be saved</strong>Books made of one archive containing more archives (several volumes) can't be saved as a whole. Create <a href="#shortcut">shortcuts</a> to the volumes inside and you can save them one by one.</div>
+</section>
+
+<!-- 10 -->
+<section class="chapter" id="server">
+  <h2><span class="no">10</span>Home server (CFSP)</h2>
+  <p class="lead">Install "ComicFolk Sync Protocol Server (CFSP)", the dedicated server software for ComicFolk, on a PC at home for the fastest reading and the most features. It's free.</p>
+  <h3>What CFSP gives you</h3>
+  <ul>
+    <li>Your PC handles indexing and cover generation, so lists appear quickly even with huge libraries.</li>
+    <li>History, reading status, tags, bookmarks, margin cut and image correction settings, stars, and volume numbers or titles you've fixed are kept in sync across your devices.</li>
+    <li>Page images can be made smaller on mobile data to save data (<a href="#settings">Settings</a>).</li>
+    <li>You can use the AI features (<a href="#ai">chapter 11</a>).</li>
+  </ul>
+  <h3>Setting up</h3>
+  <ol class="steps">
+    <li>Install <b>Java 17 or later</b> on your PC (Windows, Mac and Linux are supported).</li>
+    <li>From <b class="ui">CFSP Server software (GitHub)</b> in the app's <b class="ui">Settings</b>, download the latest zip and extract it.</li>
+    <li>Run <code>bin/cfsp-server.bat</code> (Windows) or <code>bin/cfsp-server</code> (Mac, Linux) inside it.</li>
+    <li>Open <code>http://localhost:7878/</code> in a browser on your PC and set a password for the admin panel. Switch the admin panel to English with the language link at the top.</li>
+    <li>Choose the folder containing your manga with <b class="ui">Choose folder...</b> and tap <b class="ui">Save</b>.</li>
+    <li>In the app, tap <b class="ui">Add new</b> → <b class="ui">Add ComicFolk Protocol server</b> → <b class="ui">Scan QR code</b> and scan the QR code in the admin panel.</li>
+  </ol>
+  <div class="shots wide">
+    <figure><span class="pc"><img src="img/50_admin_setup.webp" alt="Setting the admin panel password" loading="lazy"></span><figcaption>The first time you open the admin panel, you're asked to set a password.</figcaption></figure>
+  </div>
+  <div class="shots wide">
+    <figure><span class="pc"><img src="img/53_admin_library.webp" alt="Library settings in the admin panel" loading="lazy"></span><figcaption>Set the folders with your manga (library sources). You can add several folders and combine them into one bookshelf.</figcaption></figure>
+  </div>
+  <div class="shots wide">
+    <figure><span class="pc"><img src="img/54_admin_qr.webp" alt="The connection token and QR code in the admin panel" loading="lazy"></span><figcaption>The QR code changes with the address your phone connects to. To use it away from home too, also choose your VPN (e.g. Tailscale) address, scan it and add it as a connection.</figcaption></figure>
+  </div>
+  <div class="note warn"><strong>The QR code and token are keys</strong>Anyone with the QR code and connection token can connect to your bookshelf. Don't show them to others or share screenshots of them.</div>
+  <h3>Updating the server</h3>
+  <p>When a new version is out, it's shown under <b class="ui">Notifications</b> in the app's <b class="ui">Settings</b>. Click <b class="ui">Check for updates</b> under <b class="ui">Server updates</b> in the admin panel, and everything from downloading to restarting happens automatically. If the server fails to start after an update, it rolls back to the previous version automatically.</p>
+  <div class="shots wide">
+    <figure><span class="pc"><img src="img/58_admin_update.webp" alt="Server updates in the admin panel" loading="lazy"></span><figcaption>Server updates. It checks for a new version once a day automatically.</figcaption></figure>
+  </div>
+  <div class="note"><strong>Keeping it running</strong>It's convenient to have the server start automatically when your PC starts: register it with Task Scheduler on Windows or systemd on Linux. The bookshelf can't be reached while the PC is asleep, so turn off sleep.</div>
+</section>
+
+<!-- 11 -->
+<section class="chapter" id="ai">
+  <h2><span class="no">11</span>AI features</h2>
+  <p class="lead">Two features use Google's AI (Gemini). Both work with books on a CFSP server.</p>
+  <h3>Before you start: a Gemini API key</h3>
+  <ol class="steps">
+    <li>Under <b class="ui">Gemini API</b> in <b class="ui">Settings</b>, tap <b class="ui">Get an API key (Free)</b>.</li>
+    <li>Google AI Studio opens. Sign in with your Google account and click <b>Create API key</b>. No credit card is needed.</li>
+    <li>Copy the key and paste it into the field in the app.</li>
+    <li>Tap <b class="ui">Test connection</b> to check that it works.</li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/46_gemini_ok.webp" alt="A successful connection test in the Gemini API settings" loading="lazy"></span><figcaption>Paste the key and tap <b>Test connection</b>. When ✅ appears, you're ready. The key is stored encrypted on your device.</figcaption></figure>
+  </div>
+  <h3>Automatic speech-balloon translation</h3>
+  <p>AI reads the dialogue in speech balloons, translates it and shows the translation over the original text. You can translate into English, Japanese, French, Chinese (Simplified or Traditional) or Korean.</p>
+  <ol class="steps">
+    <li>Under <b class="ui">Automatic speech-balloon translation</b> in <b class="ui">Settings</b>, choose the language to translate into.</li>
+    <li>While reading, turn on <b class="ui">Balloon translation</b> in Display settings. It's remembered for each book.</li>
+  </ol>
+  <p>Pages a little ahead of where you're reading are translated in advance. Translations are kept on the server, so pages translated once appear right away on your other devices too.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/47_translation_settings.webp" alt="Automatic speech-balloon translation in Settings" loading="lazy"></span><figcaption>Choose the target language in Settings. English and French can be shown in capital letters, comic-style.</figcaption></figure>
+    <figure><span class="phone"><img src="img/48_translation_toggle.webp" alt="Balloon translation in Display settings" loading="lazy"></span><figcaption>Turn on <b>Balloon translation</b> in the Display settings of the book you're reading. The number of translated pages is shown below it.</figcaption></figure>
+    <figure><span class="phone"><img src="img/14_viewer_page.webp" alt="A page before translation" loading="lazy"></span><figcaption>Before translation.</figcaption></figure>
+    <figure><span class="phone"><img src="img/49_translated_page.webp" alt="The page translated into English" loading="lazy"></span><figcaption>Translated into English. The text is laid out to fit inside each balloon.</figcaption></figure>
+  </div>
+  <h3>Work info</h3>
+  <p>AI reads a book and sums up its title, authors, publisher, genres, synopsis and keywords.</p>
+  <ul>
+    <li><b>One work at a time</b>: Tap <b class="ui">Get work info</b> at the top right of the work's screen. It takes about a minute.</li>
+    <li><b>Many at once</b>: <b class="ui">Get work info</b> in the bookshelf menu adds the works in a folder to a queue. You can also retry just the works that couldn't be fetched.</li>
+  </ul>
+  <p>You can edit the results freely. Fields you've edited stay as they are even if the AI runs again. Fields the AI isn't sure about are marked <b class="ui">Check</b>; if the content is right, tap <b class="ui">Confirm</b>.</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/59b_workinfo_button.webp" alt="The Work info button" loading="lazy"></span><figcaption>Once it's fetched, the button changes to <b>Work info</b>. Tap it to see the details.</figcaption></figure>
+    <figure><span class="phone"><img src="img/60_workinfo_dialog.webp" alt="The work info screen" loading="lazy"></span><figcaption>Work info put together by AI. The synopsis is based on the start of volume 1. It's shown in the app's language, and you can switch to the original Japanese.</figcaption></figure>
+    <figure><span class="phone"><img src="img/61_workinfo_edit.webp" alt="Editing work info" loading="lazy"></span><figcaption>Fix anything with <b>Edit</b>. Choose up to three genres.</figcaption></figure>
+    <figure><span class="phone"><img src="img/62_workinfo_bulk.webp" alt="Getting work info for a folder" loading="lazy"></span><figcaption>Get work info for everything in a folder from the bookshelf menu.</figcaption></figure>
+  </div>
+  <div class="note warn"><strong>Please note</strong>For translation and work info, page images are sent from your CFSP server to Google's Gemini API. With a free key, what you send may be used to improve Google's services. Free keys have daily limits (roughly 2,000 translated pages or 250 works a day); once you reach the limit, they stop until the next day. With a paid key, Google charges you based on usage.</div>
+</section>
+
+<!-- 12 -->
+<section class="chapter" id="settings">
+  <h2><span class="no">12</span>Settings</h2>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/45_settings1.webp" alt="Settings, screen 1" loading="lazy"></span><figcaption>Settings (1)</figcaption></figure>
+    <figure><span class="phone"><img src="img/45_settings2.webp" alt="Settings, screen 2" loading="lazy"></span><figcaption>Settings (2)</figcaption></figure>
+    <figure><span class="phone"><img src="img/45_settings4.webp" alt="Settings, screen 3" loading="lazy"></span><figcaption>Settings (3)</figcaption></figure>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>Setting</th><th>What it does</th></tr>
+    <tr><td>User guide</td><td>Opens this guide. You can also open it from the ? at the top right of the bookshelf list.</td></tr>
+    <tr><td>Notifications</td><td>Shown when there's something to tell you, such as a new version of the CFSP server.</td></tr>
+    <tr><td>Maintenance mode</td><td>While on, opening a book doesn't change its history or reading status. Useful when opening many books in a row, for example to check covers.</td></tr>
+    <tr><td>Ads</td><td>Remove ads with a one-time purchase. After changing phones, tap <b class="ui">Restore purchase</b>.</td></tr>
+    <tr><td>Dark mode</td><td>Uses a dark background.</td></tr>
+    <tr><td>Turn pages with volume keys</td><td>Turn pages in the viewer with the volume keys.</td></tr>
+    <tr><td>Prefetch page count</td><td>How many upcoming pages to load in advance while you read.</td></tr>
+    <tr><td>Image size (CFSP)</td><td>The size of images received from a CFSP server. Choose "Original size only on Wi-Fi" to get smaller images on mobile data and save data.</td></tr>
+    <tr><td>Create book thumbnails automatically (CFSP)</td><td>Creates covers right away for books without one when you open a list.</td></tr>
+    <tr><td>Automatic speech-balloon translation, Gemini API</td><td>See <a href="#ai">chapter 11</a>.</td></tr>
+    <tr><td>Language</td><td>The app's display language (English, Japanese, French, Chinese, Korean).</td></tr>
+    <tr><td>Cache, Manual downloads</td><td>Choose whether smart cache and downloads run only on Wi-Fi, and whether downloads continue after the app is closed.</td></tr>
+  </table></div>
+</section>
+
+<!-- 13 -->
+<section class="chapter" id="faq">
+  <h2><span class="no">13</span>Troubleshooting</h2>
+  <details class="faq"><summary>Can't connect to a bookshelf</summary>
+    <p>Check that your phone and the server (PC or NAS) are on the same Wi-Fi network. To connect from outside your home, you need a VPN (such as Tailscale). For a CFSP server, also check that the PC isn't asleep and that the server is running (that the admin panel opens).</p>
+  </details>
+  <details class="faq"><summary>"Please update the server" or "Please update the app" appears</summary>
+    <p>The app and CFSP server versions don't match. Update the server with <b class="ui">Server updates</b> in the admin panel, and the app on Google Play.</p>
+  </details>
+  <details class="faq"><summary>Covers (thumbnails) are missing or show the wrong image</summary>
+    <p>Try <b class="ui">Fetch thumbnails</b> in the bookshelf menu. For a book with the wrong image, you can make any page its cover with <b class="ui">Use this image as the thumbnail</b> while reading. On a CFSP server, <b class="ui">Rebuild thumbnails</b> fixes them all at once.</p>
+  </details>
+  <details class="faq"><summary>Pages are in the wrong order</summary>
+    <p>For books whose file names don't have the same number of digits (such as 1.jpg and 10.jpg), working out the right order can take a while. If it stays wrong, long-press the book, tap <b class="ui">Clear cache and history</b> and open it again.</p>
+  </details>
+  <details class="faq"><summary>Some books won't open offline</summary>
+    <p>Check in the Offline tab that the download has finished (you can read it once it says ✅ Complete). Books containing other archives can't be saved as they are; see <a href="#offline">chapter 9</a>.</p>
+  </details>
+  <details class="faq"><summary>Translation or work info has stopped</summary>
+    <p>You may have reached the daily limit of your free Gemini key. It resumes automatically the next day. Also use <b class="ui">Test connection</b> to check that your key works.</p>
+  </details>
+</section>
+
+<footer>
+  "Black Jack ni Yoroshiku" in the screenshots is by Shuho Sato, who allows free secondary use of the work. The other works are fictional samples made for this guide. The sample books are in Japanese, which is why their titles appear in Japanese.<br>
+  <a class="top-link" href="#top">↑ Back to contents</a>
+</footer>
+</div>
+</body>
+</html>
