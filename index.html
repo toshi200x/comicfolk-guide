@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ComicFolk 使い方ガイド</title>
+<meta name="description" content="マンガビューア ComicFolk の使い方を、画面の写真で説明するガイドです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&display=swap">
+<style>
+/* レイアウト: 1段組みの読みもの。章ごとに「手順の文章 → 画面写真の列」を交互に置く。写真はスマホ枠で囲む */
+:root {
+  --bg: #f4f5fa;
+  --surface: #ffffff;
+  --ink: #1b2033;
+  --muted: #5b6178;
+  --line: #dde0ec;
+  --accent: #46558f;
+  --accent-soft: #e4e7f5;
+  --mark: #d6453c;
+  --tip-bg: #eef6ee;
+  --tip-line: #6aa86f;
+  --warn-bg: #fbf1e4;
+  --warn-line: #d08a2c;
+  --phone: #22273a;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141c; --surface: #1b1e29; --ink: #e7e9f2; --muted: #a2a8bf; --line: #2e3344;
+    --accent: #a5b2ec; --accent-soft: #262c45; --mark: #f07a70;
+    --tip-bg: #18261b; --tip-line: #6fb675; --warn-bg: #2b2216; --warn-line: #e0a24c; --phone: #050609;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141c; --surface: #1b1e29; --ink: #e7e9f2; --muted: #a2a8bf; --line: #2e3344;
+  --accent: #a5b2ec; --accent-soft: #262c45; --mark: #f07a70;
+  --tip-bg: #18261b; --tip-line: #6fb675; --warn-bg: #2b2216; --warn-line: #e0a24c; --phone: #050609;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.85;
+  padding-inline: 16px; padding-block: 0 64px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+header.hero { padding-block: 40px 28px; border-bottom: 1px solid var(--line); }
+.hero .app { font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(30px, 7vw, 42px); line-height: 1.3; margin: 6px 0 12px; text-wrap: balance; }
+.hero p { margin: 0; color: var(--muted); max-width: 36em; }
+
+nav.toc { margin-block: 28px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+nav.toc h2 { font-size: 14px; letter-spacing: .1em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+nav.toc ol { margin: 0; padding-left: 1.6em; columns: 2 15em; column-gap: 2em; }
+nav.toc li { break-inside: avoid; padding-block: 2px; }
+nav.toc a { text-decoration: none; color: var(--ink); }
+nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+section.chapter { padding-top: 40px; scroll-margin-top: 8px; }
+section.chapter > h2 {
+  font-family: var(--font-display); font-size: clamp(24px, 5.2vw, 30px); line-height: 1.35;
+  margin: 0 0 6px; text-wrap: balance; display: flex; align-items: baseline; gap: 12px;
+}
+section.chapter > h2 .no { font-size: .62em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 12px; flex: none; }
+.lead { color: var(--muted); margin: 0 0 8px; }
+h3 { font-size: 19px; margin: 32px 0 6px; scroll-margin-top: 8px; text-wrap: balance; }
+p { margin: 10px 0; }
+ol.steps { padding-left: 1.5em; margin: 10px 0; }
+ol.steps li { padding-block: 3px; }
+ul { padding-left: 1.4em; }
+b.ui { font-weight: 700; color: var(--ink); background: var(--accent-soft); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+kbd { font-family: var(--font-mono); font-size: .9em; background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--accent-soft); border-radius: 5px; padding: 1px 5px; word-break: break-all; }
+
+.shots { display: flex; gap: 18px; overflow-x: auto; padding: 14px 2px 10px; margin: 6px 0; scroll-snap-type: x mandatory; }
+.shots figure { margin: 0; flex: 0 0 auto; width: min(240px, 62vw); scroll-snap-align: start; }
+.shots.wide figure { width: min(100%, 720px); }
+.phone { display: block; border-radius: 22px; padding: 7px; background: var(--phone); box-shadow: 0 6px 18px rgba(20, 24, 40, .16); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 16px; background: #fff; }
+.pc { display: block; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
+.pc img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 13.5px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+figcaption b { color: var(--ink); }
+
+.legend { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.legend li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: start; }
+.num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mark); color: #fff; font-size: 13px; font-weight: 700; margin-top: 4px; }
+
+.note { border-left: 4px solid var(--tip-line); background: var(--tip-bg); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 14px 0; }
+.note.warn { border-left-color: var(--warn-line); background: var(--warn-bg); }
+.note strong { display: block; font-size: 14px; letter-spacing: .04em; }
+
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; background: var(--surface); border-radius: 10px; overflow: hidden; font-size: 14.5px; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--accent-soft); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+
+details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; margin: 10px 0; }
+details.faq summary { cursor: pointer; font-weight: 700; padding-block: 10px; }
+details.faq[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+
+.top-link { display: inline-block; margin-top: 18px; font-size: 13px; color: var(--muted); }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="hero" id="top">
+  <div class="app">COMICFOLK</div>
+  <h1>使い方ガイド</h1>
+  <p>NAS やパソコン、クラウドに置いたマンガを、ダウンロードせずにそのまま読めるアプリです。本棚の登録から、読みやすくする設定、AI の機能まで、画面の写真で順に説明します。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#start">画面の見方</a></li>
+    <li><a href="#shelf">本棚を登録する</a></li>
+    <li><a href="#browse">本を探す</a></li>
+    <li><a href="#read">本を読む</a></li>
+    <li><a href="#adjust">読みやすくする</a></li>
+    <li><a href="#panel">コマモード・4コマモード</a></li>
+    <li><a href="#organize">タグ・履歴・しおり</a></li>
+    <li><a href="#manage">本とフォルダの整理</a></li>
+    <li><a href="#offline">オフラインで読む</a></li>
+    <li><a href="#server">自宅サーバー（CFSP）</a></li>
+    <li><a href="#ai">AI の機能</a></li>
+    <li><a href="#settings">設定</a></li>
+    <li><a href="#faq">困ったとき</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="chapter" id="start">
+  <h2><span class="no">1</span>画面の見方</h2>
+  <p class="lead">画面の下に5つのタブが並んでいます。どの画面からでも、タブを押せば切り替わります。</p>
+  <div class="table-wrap"><table>
+    <tr><th>タブ</th><th>できること</th></tr>
+    <tr><td>本棚</td><td>登録したサーバーやフォルダを開き、本を探して読みます。</td></tr>
+    <tr><td>履歴・しおり</td><td>最近読んだ本と、しおりを挟んだページの一覧です。押すと続きから開きます。</td></tr>
+    <tr><td>タグ</td><td>「お気に入り」など、自分で付けたタグごとに本をまとめて表示します。</td></tr>
+    <tr><td>オフライン</td><td>端末にダウンロードした本と、自動で先読みした本の一覧です。</td></tr>
+    <tr><td>設定</td><td>表示・読書・通信・AI など、アプリ全体の設定です。</td></tr>
+  </table></div>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/03_shelves.webp" alt="本棚一覧" loading="lazy"></span><figcaption>本棚一覧。初めは<b>ComicFolk ガイド（サンプル）</b>が入っているので、すぐに読む操作を試せます。右上の <b>？</b> を押すと、このガイドが開きます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/05_grid3.webp" alt="本棚の中身をグリッドで表示した画面" loading="lazy"></span><figcaption>本棚を開いたところ。作品が表紙つきで並びます。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="chapter" id="shelf">
+  <h2><span class="no">2</span>本棚を登録する</h2>
+  <p class="lead">マンガの置き場所を「本棚」として登録します。置き場所の種類に合わせて選んでください。</p>
+  <div class="table-wrap"><table>
+    <tr><th>種類</th><th>向いている置き場所</th><th>入力するもの</th></tr>
+    <tr><td>ComicFolk Protocol サーバー（CFSP）</td><td>自宅のパソコン。いちばん速く、機能も一番多い方法です（<a href="#server">10章</a>）</td><td>QR コードを読み取るだけ</td></tr>
+    <tr><td>SMB</td><td>NAS、Windows の共有フォルダ</td><td>IP アドレス、ユーザーID、パスワード、共有名</td></tr>
+    <tr><td>WebDAV</td><td>WebDAV に対応した NAS やクラウド</td><td>URL、ユーザーID、パスワード</td></tr>
+    <tr><td>Google ドライブ</td><td>Google ドライブ</td><td>Google アカウントでのログイン</td></tr>
+    <tr><td>ローカルフォルダ</td><td>スマホの中や SD カード</td><td>フォルダを選ぶだけ</td></tr>
+  </table></div>
+  <ol class="steps">
+    <li><b class="ui">本棚</b>タブの<b class="ui">＋ 新規追加</b>を押します。</li>
+    <li>置き場所の種類を選びます。</li>
+    <li>必要な項目を入れて<b class="ui">保存</b>を押すと、本棚一覧に加わります。</li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/01_add_menu.webp" alt="新規追加のメニュー" loading="lazy"></span><figcaption>置き場所の種類を選びます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/02_cfsp_form_empty.webp" alt="CFSP サーバーの登録画面" loading="lazy"></span><figcaption>CFSP サーバーの登録画面。<b>QRコードを読み取る</b>を押して、パソコンの管理画面に出ている QR コードを読み取ると、アドレスとトークンが入ります。</figcaption></figure>
+    <figure><span class="phone"><img src="img/02b_smb_form.webp" alt="SMB の登録画面" loading="lazy"></span><figcaption>SMB（NAS）の登録画面。「共有名」には、NAS の共有フォルダの名前を入れます（例：<code>manga</code>）。</figcaption></figure>
+    <figure><span class="phone"><img src="img/03_shelves.webp" alt="サーバーを登録した本棚一覧" loading="lazy"></span><figcaption>登録できました。名前を押すと本棚が開きます。✏️ で登録内容を直せます。</figcaption></figure>
+  </div>
+  <h3>家の中と外出先で、つなぎ方を切り替えずに使う</h3>
+  <p>1つの本棚に、つなぎ方（接続先）をいくつも登録できます。たとえば「自宅の LAN のアドレス」と「VPN（Tailscale など）のアドレス」を両方入れておくと、アプリがその場でつながる中から一番速いものを自動で選びます。登録画面の下の<b class="ui">接続先を追加</b>から追加してください。</p>
+</section>
+
+<!-- 3 -->
+<section class="chapter" id="browse">
+  <h2><span class="no">3</span>本を探す</h2>
+  <p class="lead">本棚を開くと、フォルダ（作品）と本（巻）が並びます。上のボタンで見え方を変えられます。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/05_grid3.webp" alt="上のボタンに番号を付けた本棚の画面" loading="lazy"></span><figcaption>上に並ぶボタン。番号は下の説明と対応しています。</figcaption></figure>
+  </div>
+  <ul class="legend">
+    <li><span class="num">1</span><span><b>検索</b>　今開いているフォルダの中を、名前で探します。</span></li>
+    <li><span class="num">2</span><span><b>並べ替え</b>　巻数・作品名・日付・ランダム・★の数で並べ替えます。フォルダごとに覚えます。</span></li>
+    <li><span class="num">3</span><span><b>表示形式</b>　リスト表示とグリッド表示を切り替えます。グリッドのときは、押すたびに列の数が変わります。</span></li>
+    <li><span class="num">4</span><span><b>表示内容</b>　タイトル・読書状態・★の数・ファイル数を出すかどうかを選びます。</span></li>
+    <li><span class="num">5</span><span><b>メニュー</b>　タグ付け、サムネイルの取得、作品情報の取得、「何か読む（ランダム選択）」などがあります。</span></li>
+  </ul>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/09_sort.webp" alt="並べ替えのメニュー" loading="lazy"></span><figcaption>② 並べ替え。</figcaption></figure>
+    <figure><span class="phone"><img src="img/10_display_options.webp" alt="表示内容のメニュー" loading="lazy"></span><figcaption>④ 表示内容。</figcaption></figure>
+    <figure><span class="phone"><img src="img/04_folder_menu.webp" alt="本棚のメニュー" loading="lazy"></span><figcaption>⑤ メニュー。</figcaption></figure>
+    <figure><span class="phone"><img src="img/10b_search.webp" alt="検索した画面" loading="lazy"></span><figcaption>① 検索。「ひとり」で探したところ。</figcaption></figure>
+  </div>
+  <h3>作品一覧と著者一覧</h3>
+  <p>上の<b class="ui">作品一覧</b>と<b class="ui">著者一覧</b>で切り替えます。著者一覧では、著者を押すとその人の作品だけが並びます。著者名は、<code>[著者名] 作品名</code> の形のフォルダ名から自動で読み取ります。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/08_authors.webp" alt="著者一覧" loading="lazy"></span><figcaption>著者一覧。</figcaption></figure>
+    <figure><span class="phone"><img src="img/11_filelist.webp" alt="作品のフォルダを開いた画面" loading="lazy"></span><figcaption>作品を開くと巻が並びます。巻数はファイル名から自動で読み取ります。</figcaption></figure>
+  </div>
+  <h3>読書状態のしるし</h3>
+  <p>表紙の右上の丸は、読書状態を表します。⚪ は未読、🟢 は読書中、🔴 は読み終わった本です。本を長押しすると、手で変えることもできます。</p>
+</section>
+
+<!-- 4 -->
+<section class="chapter" id="read">
+  <h2><span class="no">4</span>本を読む</h2>
+  <p class="lead">本を押すと開きます。前に途中まで読んでいた本は、続きから読むか最初から読むかを聞かれます。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/24_resume_dialog.webp" alt="途中から読むかの確認" loading="lazy"></span><figcaption>続きから読むかの確認。CFSP サーバーなら、ほかの端末で読んだ位置からも続けられます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/14_tapzones.webp" alt="画面を押す場所の説明" loading="lazy"></span><figcaption>押す場所で動きが変わります（右綴じの本の場合）。</figcaption></figure>
+    <figure><span class="phone"><img src="img/14b_viewer_curl.webp" alt="ページをめくっている途中" loading="lazy"></span><figcaption>指でなぞってもめくれます。紙が反るような「ページカール」がはじめの設定です。</figcaption></figure>
+  </div>
+  <h3>ページのめくり方</h3>
+  <ul>
+    <li><b>押す</b>：右綴じの本は、画面の左側で次のページ、右側で前のページです。真ん中を押すとメニューが出ます。</li>
+    <li><b>なぞる</b>：右綴じの本は、左から右へなぞると次のページです。</li>
+    <li><b>音量キー</b>：設定でオンにすると、音量の下キーで次、上キーで前のページに進みます。</li>
+  </ul>
+  <p>左綴じの本（アメコミや横書きの本など）は、左右が逆になります。綴じ方向は<a href="#adjust">表示設定</a>で変えられます。</p>
+  <h3>メニュー</h3>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/15_viewer_menu.webp" alt="ビューアのメニュー" loading="lazy"></span><figcaption>真ん中を押すと出るメニュー。</figcaption></figure>
+  </div>
+  <ul class="legend">
+    <li><span class="num">1</span><span><b>閉じる</b>　本を閉じて一覧に戻ります。</span></li>
+    <li><span class="num">2</span><span><b>前・次</b>　前の巻、次の巻を開きます。</span></li>
+    <li><span class="num">3</span><span><b>表示設定</b>　めくり方や余白カットなど、読み方の設定です（<a href="#adjust">5章</a>）。</span></li>
+    <li><span class="num">4</span><span><b>ページの移動</b>　前後のページの小さな絵が並びます。押すとそのページへ飛びます。下のつまみを動かすと、大きく移動できます。</span></li>
+  </ul>
+  <h3>読み終わったら</h3>
+  <p>最後のページからさらに進むと、次の巻を開くかを聞かれます。最後の巻まで読むと<b class="ui">読了しました</b>と出て、作品に ★ を付けられます。★ は本棚の並べ替えやタグの画面で使えます。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/30_completed.webp" alt="次の本を開くかの確認" loading="lazy"></span><figcaption>次の巻へ進むか、本を閉じるかを選びます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/31_completed_last.webp" alt="読了の画面と星の評価" loading="lazy"></span><figcaption>最後の巻を読み終えたところ。★ を押して評価します。</figcaption></figure>
+    <figure><span class="phone"><img src="img/32_filelist_after.webp" alt="評価が付いた作品の画面" loading="lazy"></span><figcaption>付けた ★ は作品の画面にも出ます。ここで直すこともできます。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="chapter" id="adjust">
+  <h2><span class="no">5</span>読みやすくする</h2>
+  <p class="lead">ビューアのメニューの右上 ⋮ から<b class="ui">表示設定</b>を開きます。余白カットや画像補正は、本ごとに覚えます。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/16_viewer_settings1.webp" alt="表示設定の上半分" loading="lazy"></span><figcaption>表示設定（上）。</figcaption></figure>
+    <figure><span class="phone"><img src="img/16_viewer_settings2.webp" alt="表示設定の下半分" loading="lazy"></span><figcaption>表示設定（下）。しおりやダウンロードのボタンもここにあります。</figcaption></figure>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>項目</th><th>はたらき</th></tr>
+    <tr><td>ナイトモード</td><td>画面を暗くします。暗さはつまみで調整します。</td></tr>
+    <tr><td>綴じ方向</td><td>右綴じ（日本のマンガ）と左綴じを切り替えます。</td></tr>
+    <tr><td>ページめくり効果</td><td>ページカール・3Dめくり・ロールめくり・横スクロール・縦スクロール・無し から選びます。</td></tr>
+    <tr><td>見開き画像を半分に分割表示</td><td>2ページ分が1枚になった画像を、縦持ちのときに半分ずつ表示します。</td></tr>
+    <tr><td>自動見開き表示</td><td>横持ちのときに、1ページずつの画像を2枚並べて見開きで表示します。</td></tr>
+    <tr><td>自動コマ分割たて読み・4コマモード</td><td>コマごとに縦に並べて読みます（<a href="#panel">6章</a>）。</td></tr>
+    <tr><td>音量キーでページ送り</td><td>音量キーでページをめくります。オンの間は、ビューアの中で音量を変えられません。</td></tr>
+    <tr><td>画像補正・余白カットを適用</td><td>下で説明します。</td></tr>
+  </table></div>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/19_flip_effects.webp" alt="ページめくり効果の一覧" loading="lazy"></span><figcaption>ページめくり効果を選ぶところ。</figcaption></figure>
+    <figure><span class="phone"><img src="img/20_night_on.webp" alt="ナイトモードの設定" loading="lazy"></span><figcaption>ナイトモードをオンにすると、暗さのつまみが出ます。</figcaption></figure>
+  </div>
+
+  <h3 id="crop">余白カット</h3>
+  <p>スキャンした本の白い余白を切り取って、絵を大きく表示します。</p>
+  <ol class="steps">
+    <li><b class="ui">余白カットを適用</b>をオンにし、<b class="ui">✂️ 切り取り範囲を調整する</b>を押します。</li>
+    <li>赤い線をなぞって、切り取る幅を決めます。</li>
+    <li><b class="ui">自動調整</b>をオンにすると、ページごとに余白を見つけて切り取ります。強さは弱・中・強から選びます。</li>
+    <li><b class="ui">保存</b>を押します。</li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/18_crop_adjust.webp" alt="余白カットの調整画面" loading="lazy"></span><figcaption>赤い線をなぞって手で調整。</figcaption></figure>
+    <figure><span class="phone"><img src="img/18_crop_auto.webp" alt="自動調整をオンにした画面" loading="lazy"></span><figcaption>自動調整をオンにしたところ。</figcaption></figure>
+    <figure><span class="phone"><img src="img/18c_crop_result.webp" alt="余白を切り取った表示" loading="lazy"></span><figcaption>余白が消えて、絵が大きくなりました。</figcaption></figure>
+  </div>
+
+  <h3 id="correction">画像補正</h3>
+  <p>色あせたスキャンの黒を引き締めたり、紙の黄ばみを白くしたりします。<b class="ui">画像補正</b>をオンにして<b class="ui">補正を調整する</b>を押すと、補正前と補正後を見比べながら調整できます。</p>
+  <ul>
+    <li><b>自動補正</b>：ページごとに明るさを調べて自動で整えます。強さは弱・中・強から選びます。</li>
+    <li><b>手動補正</b>：明るさ・コントラスト・ガンマ・黒レベル・白レベル・色温度・彩度を自分で動かします。</li>
+  </ul>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/22_correction_dialog.webp" alt="画像補正の自動補正" loading="lazy"></span><figcaption>真ん中の線をなぞると、補正前と補正後を見比べられます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/22b_correction_manual.webp" alt="画像補正の手動補正" loading="lazy"></span><figcaption>手動補正。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="chapter" id="panel">
+  <h2><span class="no">6</span>コマモード・4コマモード</h2>
+  <p class="lead">スマホの小さな画面でも読みやすいように、コマを縦に並べてスクロールで読むモードです。</p>
+  <h3>自動コマ分割たて読み（コマモード）</h3>
+  <p>表示設定で<b class="ui">自動コマ分割たて読み</b>をオンにすると、AI がページのコマを見つけて、縦に並べます。コマの大きさ（小・中・大）と背景色（白・黒）を選べます。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/23_panel_on_settings.webp" alt="コマモードの設定" loading="lazy"></span><figcaption>オンにすると、コマの大きさと背景色の設定が出ます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/25_panel_mode.webp" alt="コマモードで読んでいる画面" loading="lazy"></span><figcaption>コマが縦に並び、上下にスクロールして読みます。</figcaption></figure>
+  </div>
+  <div class="note"><strong>ヒント</strong>画面を長押しすると、その間だけ普通のページ表示に戻ります。AI で絵を調べるので、古いスマホでは表示に少し時間がかかることがあります。</div>
+  <h3>4コマモード</h3>
+  <p>左右2列に4コマが並んだページを1列ずつに分けて、縦に並べます。4コマではないページ（表紙や扉など）は、1ページのまま表示します。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/26_yonkoma_page.webp" alt="4コマのページをそのまま表示" loading="lazy"></span><figcaption>普通の表示。2列の4コマが1ページに入っています。</figcaption></figure>
+    <figure><span class="phone"><img src="img/27_yonkoma_mode.webp" alt="4コマモードで表示" loading="lazy"></span><figcaption>4コマモード。1本ずつ縦に読めます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/28_yonkoma_longpress.webp" alt="4コマモードの長押しメニュー" loading="lazy"></span><figcaption>ページを長押しすると、そのページを分けるかどうかを選べます。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="chapter" id="organize">
+  <h2><span class="no">7</span>タグ・履歴・しおり</h2>
+  <h3>タグで自分だけの棚を作る</h3>
+  <p>「お気に入り」「あとでよむ」「おすすめ」など、好きな名前のタグを作って作品や本に付けられます。1冊に何個でも付けられます。</p>
+  <ol class="steps">
+    <li>作品や本を長押しして<b class="ui">🏷️ タグ付け</b>を押します（読んでいる途中なら、表示設定の<b class="ui">タグ付け</b>からも付けられます）。</li>
+    <li>付けたいタグにチェックを入れて<b class="ui">OK</b>を押します。新しいタグは<b class="ui">＋ 新しいタグを作成</b>から作ります。</li>
+    <li><b class="ui">タグ</b>タブを開くと、タグごとにまとまっています。上のタグ名を押すか、左右になぞって切り替えます。</li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/12b_folder_longpress.webp" alt="作品を長押ししたメニュー" loading="lazy"></span><figcaption>作品を長押ししたところ。</figcaption></figure>
+    <figure><span class="phone"><img src="img/33_tag_picker.webp" alt="タグを選ぶ画面" loading="lazy"></span><figcaption>付けるタグにチェックを入れます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/34_tag_create.webp" alt="新しいタグを作る画面" loading="lazy"></span><figcaption>新しいタグの名前を入れます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/35_tags.webp" alt="タグの画面" loading="lazy"></span><figcaption>タグの画面。タグ名が上に並びます。</figcaption></figure>
+  </div>
+  <ul class="legend">
+    <li><span class="num">1</span><span><b>＋</b>　新しいタグを作ります。</span></li>
+    <li><span class="num">2</span><span><b>タグ管理</b>　タグの並べ替え・名前の変更・削除ができます。</span></li>
+  </ul>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/36_tag_sort.webp" alt="タグの中の並べ方" loading="lazy"></span><figcaption>タグの中は、タグを付けた順・作品名・★の数・ランダムで並べられます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/37_tag_manage_menu.webp" alt="タグ管理のメニュー" loading="lazy"></span><figcaption>タグ管理のメニュー。</figcaption></figure>
+    <figure><span class="phone"><img src="img/38_tag_reorder.webp" alt="タグの並べ替え" loading="lazy"></span><figcaption>☰ をつかんで動かすと、タグの順番が変わります。</figcaption></figure>
+  </div>
+  <div class="note"><strong>CFSP サーバーの本のタグ</strong>CFSP サーバーの本に付けたタグは、サーバーにも保存されます。同じサーバーにつないだほかの端末でも、同じタグが見えます。</div>
+
+  <h3>履歴</h3>
+  <p><b class="ui">履歴・しおり</b>タブの<b class="ui">履歴</b>に、最近読んだ本が新しい順に並びます。押すと続きのページから開きます。🗑 を押すと履歴の一覧から消えますが、読書状態と読んでいたページは残ります。</p>
+  <h3>しおり</h3>
+  <p>読んでいる途中で、表示設定の<b class="ui">🔖 しおりを挟む</b>を押すと、そのページを覚えます。<b class="ui">しおり</b>の一覧から押すと、そのページが開きます。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/29_bookmark_toast.webp" alt="しおりを挟んだところ" loading="lazy"></span><figcaption>しおりを挟んだところ。</figcaption></figure>
+    <figure><span class="phone"><img src="img/39_history.webp" alt="履歴の一覧" loading="lazy"></span><figcaption>履歴。巻数と読んでいたページが右に出ます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/40_bookmarks.webp" alt="しおりの一覧" loading="lazy"></span><figcaption>しおりの一覧。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="chapter" id="manage">
+  <h2><span class="no">8</span>本とフォルダの整理</h2>
+  <p class="lead">本やフォルダを長押しすると、整理のためのメニューが出ます。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/12_file_longpress.webp" alt="本を長押ししたメニュー" loading="lazy"></span><figcaption>本（巻）を長押ししたところ。</figcaption></figure>
+    <figure><span class="phone"><img src="img/12b_folder_longpress.webp" alt="フォルダを長押ししたメニュー" loading="lazy"></span><figcaption>フォルダ（作品）を長押ししたところ。</figcaption></figure>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>やりたいこと</th><th>操作</th></tr>
+    <tr><td>読書状態を変える</td><td>本を長押しして、未読・読書中・既読を選びます。フォルダの中の本をまとめて変えるときは、メニューの<b class="ui">全ファイルの状態を設定</b>を使います。</td></tr>
+    <tr><td>巻数の表示を直す</td><td>本を長押しして<b class="ui">🔢 巻数情報を編集</b>。単巻・範囲（例：1〜3巻）・自由な文字（外伝など）から選べます。</td></tr>
+    <tr><td>作品名・著者名を直す</td><td>フォルダを長押しして<b class="ui">✏️ タイトル編集</b>。<b class="ui">自動判定に戻す</b>で元に戻せます。</td></tr>
+    <tr><td>表紙（サムネイル）を変える</td><td>読んでいるページで、表示設定の<b class="ui">📚 この画像をサムネイルにする</b>。枠を動かして切り取る範囲を決めます。本を長押しして<b class="ui">このサムネイルをフォルダに設定</b>を押すと、その巻の表紙を作品の表紙にできます。</td></tr>
+    <tr><td>表紙が出ていない本を作る</td><td>メニューの<b class="ui">サムネイルを取得</b>。CFSP サーバーなら<b class="ui">サムネイルを作り直す</b>で、サーバーがまとめて作り直します。</td></tr>
+    <tr><td>見たくない本を隠す</td><td>長押しして<b class="ui">🙈 非表示にする</b>。メニューの<b class="ui">非表示ファイルを表示</b>で、隠した本を出して元に戻せます。</td></tr>
+    <tr><td>読み込みがおかしい本を直す</td><td>長押しして<b class="ui">🧹 キャッシュと履歴をクリア</b>。読み込み直します。</td></tr>
+  </table></div>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/06_regen_dialog.webp" alt="サムネイルを作り直す画面" loading="lazy"></span><figcaption>CFSP サーバーでのサムネイルの作り直し。サブフォルダの中もまとめて作り直せます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/07_regen_progress.webp" alt="作り直しの進み具合" loading="lazy"></span><figcaption>進み具合が出ます。閉じてもサーバーが続けます。</figcaption></figure>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="chapter" id="offline">
+  <h2><span class="no">9</span>オフラインで読む</h2>
+  <p class="lead">電車の中や機内モードでも読めるように、本を端末に保存できます。</p>
+  <h3>手動ダウンロード</h3>
+  <p>本を長押しして<b class="ui">📥 オフラインダウンロード</b>を押します。読んでいる途中なら、表示設定の同じボタンからも保存できます。ダウンロードはバックグラウンドで進みます。保存した本は<b class="ui">オフライン</b>タブに並び、🗑 で消せます。</p>
+  <h3>スマートキャッシュ</h3>
+  <p>フォルダのメニューで<b class="ui">スマートキャッシュ</b>をオンにすると、そのフォルダの本を読んでいる間に、続きの巻を自動で先に保存しておきます。続けて読む長い作品に便利です。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/41_download_started.webp" alt="ダウンロードを始めたところ" loading="lazy"></span><figcaption>ダウンロードを始めたところ。</figcaption></figure>
+    <figure><span class="phone"><img src="img/43_offline.webp" alt="オフラインの画面" loading="lazy"></span><figcaption>オフラインタブ。上の<b>スマートキャッシュ</b>を押すと、自動で保存した本が見られます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/44_smartcache_folders.webp" alt="スマートキャッシュのフォルダ一覧" loading="lazy"></span><figcaption>スマートキャッシュをオンにしたフォルダの一覧。</figcaption></figure>
+  </div>
+  <div class="note"><strong>通信量を抑える</strong>設定の<b class="ui">WiFi接続時のみ…</b>をオンにすると、ダウンロードとスマートキャッシュは Wi-Fi につながっているときだけ動きます。</div>
+  <div class="note warn"><strong>保存できない本</strong>1つの書庫の中に、さらに別の書庫（複数の巻）が入っている形の本は、まるごとは保存できません。その本を開き、表示設定の<b class="ui">ショートカットを作成</b>で巻ごとに切り出すと、切り出した巻は保存できます。</div>
+</section>
+
+<!-- 10 -->
+<section class="chapter" id="server">
+  <h2><span class="no">10</span>自宅サーバー（CFSP）</h2>
+  <p class="lead">ComicFolk 専用のサーバーソフト「ComicFolk Sync Protocol Server（CFSP）」を自宅のパソコンに入れると、いちばん速く読めて、いちばん多くの機能が使えます。無料です。</p>
+  <h3>CFSP でできること</h3>
+  <ul>
+    <li>本の目録づくりやサムネイル作りをパソコンが受け持つので、大量の本でも一覧がすぐに出ます。</li>
+    <li>履歴・読書状態・タグ・しおり・余白カットや画像補正の設定・★・手で直した巻数や作品名が、複数の端末で自動で同じになります。</li>
+    <li>モバイル回線のときに、ページの画像を小さくして通信量を減らせます（<a href="#settings">設定</a>）。</li>
+    <li>AI の機能（<a href="#ai">11章</a>）が使えます。</li>
+  </ul>
+  <h3>準備</h3>
+  <ol class="steps">
+    <li>パソコンに <b>Java 17 以上</b>を入れます（Windows・Mac・Linux に対応）。</li>
+    <li>アプリの<b class="ui">設定</b>の<b class="ui">CFSPサーバーソフト（GitHub）</b>から、最新の zip をダウンロードして展開します。</li>
+    <li>中の <code>bin/cfsp-server.bat</code>（Windows）または <code>bin/cfsp-server</code>（Mac・Linux）を実行します。</li>
+    <li>パソコンのブラウザで <code>http://localhost:7878/</code> を開き、管理画面のパスワードを決めます。</li>
+    <li>マンガの入ったフォルダを<b class="ui">フォルダを選択…</b>で選び、<b class="ui">この内容で保存</b>を押します。</li>
+    <li>アプリの<b class="ui">新規追加</b>→<b class="ui">ComicFolk Protocolサーバーを追加</b>→<b class="ui">QRコードを読み取る</b>で、管理画面の QR コードを読み取ります。</li>
+  </ol>
+  <div class="shots wide">
+    <figure><span class="pc"><img src="img/50_admin_setup.webp" alt="管理画面のパスワード設定" loading="lazy"></span><figcaption>初めて管理画面を開くと、パスワードを決める画面が出ます。</figcaption></figure>
+  </div>
+  <div class="shots wide">
+    <figure><span class="pc"><img src="img/53_admin_library.webp" alt="管理画面の本棚の設定" loading="lazy"></span><figcaption>マンガのフォルダ（ライブラリソース）を指定します。複数のフォルダを登録して、1つの本棚にまとめることもできます。</figcaption></figure>
+  </div>
+  <div class="shots wide">
+    <figure><span class="pc"><img src="img/54_admin_qr.webp" alt="管理画面の接続トークンとQRコード" loading="lazy"></span><figcaption>スマホからつなぐアドレスを選ぶと、QR コードが変わります。家の外からも使うなら、VPN（Tailscale など）のアドレスも選んで読み取り、接続先として追加します。</figcaption></figure>
+  </div>
+  <div class="note warn"><strong>QR コードとトークンは鍵です</strong>QR コードと接続トークンがあれば、だれでもあなたの本棚につなげます。他人に見せたり、画面の写真を共有したりしないでください。</div>
+  <h3>サーバーの更新</h3>
+  <p>新しい版が出ると、アプリの<b class="ui">設定</b>の<b class="ui">お知らせ</b>に表示されます。管理画面の<b class="ui">サーバーの更新</b>で<b class="ui">更新を確認</b>を押すと、ダウンロードから再起動まで自動で行います。更新したあとに起動できなかったときは、自動で元の版に戻ります。</p>
+  <div class="shots wide">
+    <figure><span class="pc"><img src="img/58_admin_update.webp" alt="管理画面のサーバーの更新" loading="lazy"></span><figcaption>サーバーの更新。1日1回、新しい版が出ていないかを自動で確かめます。</figcaption></figure>
+  </div>
+  <div class="note"><strong>いつも動かしておくには</strong>パソコンの起動時にサーバーが自動で動くようにしておくと便利です。Windows ならタスクスケジューラ、Linux なら systemd に登録します。スリープすると本棚につながらなくなるので、スリープしない設定にしておいてください。</div>
+</section>
+
+<!-- 11 -->
+<section class="chapter" id="ai">
+  <h2><span class="no">11</span>AI の機能</h2>
+  <p class="lead">Google の AI（Gemini）を使う2つの機能があります。どちらも CFSP サーバーの本で使えます。</p>
+  <h3>準備：Gemini API キー</h3>
+  <ol class="steps">
+    <li><b class="ui">設定</b>の<b class="ui">Gemini API</b>で、<b class="ui">APIキーを取得する（無料）</b>を押します。</li>
+    <li>Google AI Studio が開くので、Google アカウントでログインし、<b>Create API key</b> を押します。クレジットカードの登録は要りません。</li>
+    <li>できたキーをコピーして、アプリの入力欄に貼り付けます。</li>
+    <li><b class="ui">接続テスト</b>で、使えるかを確かめます。</li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/46_gemini_ok.webp" alt="設定の Gemini API の欄で接続テストに成功したところ" loading="lazy"></span><figcaption>キーを貼り付けて<b>接続テスト</b>を押し、✅ が出れば準備完了です。キーは端末の中に暗号化して保存します。</figcaption></figure>
+  </div>
+  <h3>吹き出しの自動翻訳</h3>
+  <p>吹き出しのセリフを AI が読み取って翻訳し、元の文字の上に訳文を重ねて表示します。翻訳先は英語・日本語・フランス語・中国語（簡体字・繁体字）・韓国語から選べます。</p>
+  <ol class="steps">
+    <li><b class="ui">設定</b>の<b class="ui">吹き出しの自動翻訳</b>で、翻訳先の言語を選びます。</li>
+    <li>本を読んでいるときに、表示設定の<b class="ui">吹き出しの翻訳</b>をオンにします。本ごとにオン・オフを覚えます。</li>
+  </ol>
+  <p>読んでいるページの少し先まで、自動で翻訳しておきます。翻訳した結果はサーバーに残るので、一度訳したページはほかの端末でもすぐに出ます。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/47_translation_settings.webp" alt="設定の吹き出しの自動翻訳" loading="lazy"></span><figcaption>設定で翻訳先の言語を選びます。英語とフランス語は、マンガらしく大文字で出すこともできます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/48_translation_toggle.webp" alt="表示設定の吹き出しの翻訳" loading="lazy"></span><figcaption>読んでいる本の表示設定で<b>吹き出しの翻訳</b>をオンにします。訳せたページ数が下に出ます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/14_viewer_page.webp" alt="翻訳する前のページ" loading="lazy"></span><figcaption>翻訳する前。</figcaption></figure>
+    <figure><span class="phone"><img src="img/49_translated_page.webp" alt="英語に翻訳したページ" loading="lazy"></span><figcaption>英語に翻訳したところ。訳文が吹き出しに収まるように並びます。</figcaption></figure>
+  </div>
+  <h3>作品情報</h3>
+  <p>AI が本を読んで、タイトル・著者・出版社・ジャンル・あらすじ・キーワードをまとめます。</p>
+  <ul>
+    <li><b>1作品ずつ</b>：作品の画面の右上の<b class="ui">作品情報取得</b>を押します。1分ほどで取得できます。</li>
+    <li><b>まとめて</b>：本棚のメニューの<b class="ui">作品情報取得</b>で、フォルダの中の作品をまとめて順番待ちに入れます。取得できなかった作品だけを取り直すこともできます。</li>
+  </ul>
+  <p>取得した内容は自由に直せます。手で直した項目は、AI で取り直しても変わりません。AI に自信がない項目には<b class="ui">要確認</b>が付きます。内容が合っていれば<b class="ui">確認済みにする</b>を押してください。</p>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/59b_workinfo_button.webp" alt="作品情報のボタン" loading="lazy"></span><figcaption>取得が終わると、ボタンが<b>作品情報</b>に変わります。押すと内容が開きます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/60_workinfo_dialog.webp" alt="作品情報の画面" loading="lazy"></span><figcaption>AI がまとめた作品情報。あらすじは1巻の序盤から作ります。</figcaption></figure>
+    <figure><span class="phone"><img src="img/61_workinfo_edit.webp" alt="作品情報の編集画面" loading="lazy"></span><figcaption><b>編集</b>で直せます。ジャンルは3つまで選べます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/62_workinfo_bulk.webp" alt="作品情報をまとめて取得する画面" loading="lazy"></span><figcaption>本棚のメニューから、フォルダの中をまとめて取得します。</figcaption></figure>
+  </div>
+  <div class="note warn"><strong>ご注意</strong>翻訳と作品情報のために、ページの画像が CFSP サーバーから Google の Gemini API に送られます。無料のキーでは、送った内容が Google のサービスの改善に使われることがあります。無料のキーには1日あたりの上限があり（目安は翻訳が約2,000ページ、作品情報が約250作品）、上限に達すると翌日まで止まります。有料のキーを使うと、使った量に応じて Google から請求されます。</div>
+</section>
+
+<!-- 12 -->
+<section class="chapter" id="settings">
+  <h2><span class="no">12</span>設定</h2>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/45_settings1.webp" alt="設定の画面1" loading="lazy"></span><figcaption>設定（1）</figcaption></figure>
+    <figure><span class="phone"><img src="img/45_settings2.webp" alt="設定の画面2" loading="lazy"></span><figcaption>設定（2）</figcaption></figure>
+    <figure><span class="phone"><img src="img/45_settings4.webp" alt="設定の画面3" loading="lazy"></span><figcaption>設定（3）</figcaption></figure>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>項目</th><th>はたらき</th></tr>
+    <tr><td>使い方ガイド</td><td>このガイドを開きます。本棚一覧の右上の ？ からも開けます。</td></tr>
+    <tr><td>お知らせ</td><td>CFSP サーバーの新しい版など、知らせることがあるときに出ます。</td></tr>
+    <tr><td>メンテナンスモード</td><td>オンの間は、本を開いても履歴や読書状態を変えません。表紙の確認などで本を次々に開くときに使います。</td></tr>
+    <tr><td>広告設定</td><td>一度の購入で広告を消せます。機種を変えたときは<b class="ui">購入を復元</b>を押します。</td></tr>
+    <tr><td>ダークモード</td><td>黒い背景の画面にします。</td></tr>
+    <tr><td>音量キーでページ送り</td><td>ビューアで音量キーでページをめくります。</td></tr>
+    <tr><td>先読みページ数</td><td>読んでいる先のページを、何ページ分前もって読み込んでおくかです。</td></tr>
+    <tr><td>画像縮小（CFSP）</td><td>CFSP サーバーから受け取る画像の大きさです。「WiFi接続時のみオリジナルサイズ画像を表示」にすると、モバイル回線では小さい画像になり、通信量を減らせます。</td></tr>
+    <tr><td>本のサムネイルを自動で作成（CFSP）</td><td>一覧を開いたときに、表紙のない本の表紙をすぐに作ります。</td></tr>
+    <tr><td>吹き出しの自動翻訳・Gemini API</td><td><a href="#ai">11章</a>をご覧ください。</td></tr>
+    <tr><td>言語</td><td>アプリの表示言語です（日本語・英語・フランス語・中国語・韓国語）。</td></tr>
+    <tr><td>キャッシュ・ダウンロード</td><td>スマートキャッシュとダウンロードを Wi-Fi のときだけにするか、アプリを閉じてもダウンロードを続けるかを選びます。</td></tr>
+  </table></div>
+</section>
+
+<!-- 13 -->
+<section class="chapter" id="faq">
+  <h2><span class="no">13</span>困ったとき</h2>
+  <details class="faq"><summary>本棚につながらない</summary>
+    <p>スマホとサーバー（パソコン・NAS）が同じ Wi-Fi につながっているか確かめてください。外出先からつなぐときは、VPN（Tailscale など）が必要です。CFSP サーバーの場合は、パソコンがスリープしていないか、サーバーが動いているか（管理画面が開くか）も確かめてください。</p>
+  </details>
+  <details class="faq"><summary>「サーバーを更新してください」「アプリを更新してください」と出る</summary>
+    <p>アプリと CFSP サーバーの版が合っていません。サーバーは管理画面の<b class="ui">サーバーの更新</b>で、アプリは Google Play で更新してください。</p>
+  </details>
+  <details class="faq"><summary>表紙（サムネイル）が出ない・違う絵になる</summary>
+    <p>本棚のメニューの<b class="ui">サムネイルを取得</b>を試してください。違う絵になっている本は、読みながら<b class="ui">この画像をサムネイルにする</b>で好きなページを表紙にできます。CFSP サーバーなら<b class="ui">サムネイルを作り直す</b>でまとめて直せます。</p>
+  </details>
+  <details class="faq"><summary>ページの順番がおかしい</summary>
+    <p>ファイル名の数字の桁がそろっていない本（1.jpg と 10.jpg など）は、正しい順番を調べるのに時間がかかることがあります。おかしいままの場合は、本を長押しして<b class="ui">キャッシュと履歴をクリア</b>を押し、開き直してください。</p>
+  </details>
+  <details class="faq"><summary>オフラインで開けない本がある</summary>
+    <p>ダウンロードが終わっているか、オフラインタブで確かめてください（✅ 完了と出ていれば読めます）。書庫の中に別の書庫が入っている本は、そのままでは保存できません。<a href="#offline">9章</a>をご覧ください。</p>
+  </details>
+  <details class="faq"><summary>翻訳や作品情報が止まった</summary>
+    <p>Gemini の無料キーの1日の上限に達した可能性があります。翌日に自動で再開します。<b class="ui">接続テスト</b>でキーが使えるかも確かめてください。</p>
+  </details>
+</section>
+
+<footer>
+  画面の写真の『ブラックジャックによろしく』は、佐藤秀峰さんが二次利用を自由にしている作品です。そのほかの作品は、このガイドのために作った架空の見本です。<br>
+  <a class="top-link" href="#top">↑ 目次に戻る</a>
+</footer>
+</div>
+</body>
+</html>
