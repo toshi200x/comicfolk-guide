@@ -134,7 +134,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <li><a href="#adjust">読みやすくする</a></li>
     <li><a href="#panel">コマモード・4コマモード</a></li>
     <li><a href="#organize">タグ・履歴・しおり</a></li>
-    <li><a href="#manage">本とフォルダの整理</a></li>
+    <li><a href="#manage">本とフォルダの整理・ショートカット</a></li>
     <li><a href="#offline">オフラインで読む</a></li>
     <li><a href="#server">自宅サーバー（CFSP）</a></li>
     <li><a href="#ai">AI の機能</a></li>
@@ -364,7 +364,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
 
 <!-- 8 -->
 <section class="chapter" id="manage">
-  <h2><span class="no">8</span>本とフォルダの整理</h2>
+  <h2><span class="no">8</span>本とフォルダの整理・ショートカット</h2>
   <p class="lead">本やフォルダを長押しすると、整理のためのメニューが出ます。</p>
   <div class="shots">
     <figure><span class="phone"><img src="img/12_file_longpress.webp" alt="本を長押ししたメニュー" loading="lazy"></span><figcaption>本（巻）を長押ししたところ。</figcaption></figure>
@@ -384,6 +384,32 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <figure><span class="phone"><img src="img/65_thumb_result.webp" alt="表紙が変わった作品一覧" loading="lazy"></span><figcaption>作品の表紙が、切り取った絵に変わりました。</figcaption></figure>
   </div>
   <div class="note"><strong>ヒント</strong>本を長押しして<b class="ui">🖼 このサムネイルをフォルダに設定</b>を押すと、その巻の表紙を作品の表紙にできます。フォルダを長押しして<b class="ui">⬆️ サムネイルを親フォルダにも適用</b>を押すと、そのフォルダの表紙を一つ上のフォルダにも使えます。元に戻すときは、長押しして<b class="ui">🗑 ファイルのサムネイルを削除</b>（フォルダなら<b class="ui">🗑 フォルダのサムネイルを削除</b>）を押します。CFSP サーバーの<b class="ui">サムネイルを作り直す</b>では、自分で作った表紙は変わりません。</div>
+  <h3 id="shortcut">全巻セットを巻ごとに分ける（ショートカット）</h3>
+  <p>「1〜3巻」のように、1つの書庫（zip など）の中に巻ごとの書庫がまとめて入っている本があります。このような本は、開くたびに中の巻を選ぶ必要があり、巻ごとの読書状態やオフライン保存もできません。</p>
+  <p><b>ショートカット</b>を作ると、中の巻を、ふつうの1冊の本のように一覧に並べられます。元の書庫はそのままで、ファイルを分けたりコピーしたりはしません。</p>
+  <ol class="steps">
+    <li><span class="num">1</span><span>セットの本を押すと、中の巻の一覧が出ます。ショートカットを作りたい巻を開きます。</span></li>
+    <li><span class="num">2</span><span>画面の中央をタップしてメニューを出し、右上の<b class="ui">⋮</b>（表示設定）から<b class="ui">ショートカットを作成</b>を押します。このボタンは、セットの中の巻を読んでいるときだけ出ます。</span></li>
+    <li><span class="num">3</span><span>一覧に戻ると、セットの本と同じ場所に、🔗 印の付いた巻が増えています。ほかの巻も同じように作ります。</span></li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/67_sc_inner_list.webp" alt="セットの本の中の巻の一覧" loading="lazy"></span><figcaption>セットの本を開くと、中の巻を選ぶ画面になります。</figcaption></figure>
+    <figure><span class="phone"><img src="img/68_sc_create.webp" alt="ショートカットを作成ボタン" loading="lazy"></span><figcaption>巻を読みながら、表示設定の<b>ショートカットを作成</b>を押します。</figcaption></figure>
+    <figure><span class="phone"><img src="img/69_sc_list.webp" alt="ショートカットが並んだ一覧" loading="lazy"></span><figcaption>🔗 の付いた1〜3巻がショートカット。押すとその巻がすぐ開きます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/71_sc_open.webp" alt="ショートカットから開いた巻" loading="lazy"></span><figcaption>ショートカットから開いたところ。中の巻を選ぶ手間がありません。</figcaption></figure>
+  </div>
+  <h3>ショートカットでできること</h3>
+  <p>ショートカットは、ふつうの本とほとんど同じように扱えます。長押しすると、次のメニューが出ます。</p>
+  <ul>
+    <li>巻ごとの読書状態（未読・読書中・既読）、タグ付け、巻数の編集、表紙（サムネイル）</li>
+    <li><b class="ui">📥 オフラインダウンロード</b>：セットのままでは保存できない本も、巻ごとに保存できます。</li>
+    <li><b class="ui">ショートカットを削除</b>：一覧からショートカットだけを消します。元の書庫は消えません。</li>
+  </ul>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/70_sc_longpress.webp" alt="ショートカットを長押ししたメニュー" loading="lazy"></span><figcaption>①巻ごとにオフライン保存ができ、②要らなくなったら削除できます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/72_sc_offline.webp" alt="ショートカットの巻を保存したオフラインタブ" loading="lazy"></span><figcaption>保存した巻は、ふつうの本と同じようにオフラインタブに並びます。</figcaption></figure>
+  </div>
+  <div class="note"><strong>こんなときに便利</strong>全巻セットでダウンロードした作品を、巻ごとに「どこまで読んだか」を管理したいとき。旅行の前に、セットの中の数巻だけをスマホに保存したいとき。CFSP サーバーで作ったショートカットはサーバーに保存されるので、同じサーバーにつないだほかの端末にも並びます（ほかの本棚の種類では、作った端末にだけ並びます）。</div>
   <h3>そのほかの整理</h3>
   <div class="table-wrap"><table>
     <tr><th>やりたいこと</th><th>操作</th></tr>
@@ -414,7 +440,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <figure><span class="phone"><img src="img/44_smartcache_folders.webp" alt="スマートキャッシュのフォルダ一覧" loading="lazy"></span><figcaption>スマートキャッシュをオンにしたフォルダの一覧。</figcaption></figure>
   </div>
   <div class="note"><strong>通信量を抑える</strong>設定の<b class="ui">WiFi接続時のみ…</b>をオンにすると、ダウンロードとスマートキャッシュは Wi-Fi につながっているときだけ動きます。</div>
-  <div class="note warn"><strong>保存できない本</strong>1つの書庫の中に、さらに別の書庫（複数の巻）が入っている形の本は、まるごとは保存できません。その本を開き、表示設定の<b class="ui">ショートカットを作成</b>で巻ごとに切り出すと、切り出した巻は保存できます。</div>
+  <div class="note warn"><strong>保存できない本</strong>1つの書庫の中に、さらに別の書庫（複数の巻）が入っている形の本は、まるごとは保存できません。その本の中の巻の<a href="#shortcut">ショートカット</a>を作ると、巻ごとに保存できます。</div>
 </section>
 
 <!-- 10 -->
