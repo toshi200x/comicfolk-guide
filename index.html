@@ -311,9 +311,10 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   <p>表示設定で<b class="ui">自動コマ分割たて読み</b>をオンにすると、AI がページのコマを見つけて、縦に並べます。コマの大きさ（小・中・大）と背景色（白・黒）を選べます。</p>
   <div class="shots">
     <figure><span class="phone"><img src="img/23_panel_on_settings.webp" alt="コマモードの設定" loading="lazy"></span><figcaption>オンにすると、コマの大きさと背景色の設定が出ます。</figcaption></figure>
-    <figure><span class="phone"><img src="img/25_panel_mode.webp" alt="コマモードで読んでいる画面" loading="lazy"></span><figcaption>コマが縦に並び、上下にスクロールして読みます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/25_panel_mode.webp" alt="コマモードで読んでいる画面" loading="lazy"></span><figcaption>左右に並んだコマも1つずつに分かれ、読む順（右から左）に縦に並びます。</figcaption></figure>
+    <figure><span class="phone"><img src="img/25b_panel_mode.webp" alt="コマモードでスクロールした画面" loading="lazy"></span><figcaption>上下にスクロールして読み進めます。ページの境目も気にせず続けて読めます。</figcaption></figure>
   </div>
-  <div class="note"><strong>ヒント</strong>画面を長押しすると、その間だけ普通のページ表示に戻ります。AI で絵を調べるので、古いスマホでは表示に少し時間がかかることがあります。</div>
+  <div class="note"><strong>ヒント</strong>コマモードの画面を長押しすると、そのとき読んでいたページの普通の表示に戻ります。AI で絵を調べるので、古いスマホでは表示に少し時間がかかることがあります。</div>
   <h3>4コマモード</h3>
   <p>左右2列に4コマが並んだページを1列ずつに分けて、縦に並べます。4コマではないページ（表紙や扉など）は、1ページのまま表示します。</p>
   <div class="shots">
@@ -369,12 +370,26 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     <figure><span class="phone"><img src="img/12_file_longpress.webp" alt="本を長押ししたメニュー" loading="lazy"></span><figcaption>本（巻）を長押ししたところ。</figcaption></figure>
     <figure><span class="phone"><img src="img/12b_folder_longpress.webp" alt="フォルダを長押ししたメニュー" loading="lazy"></span><figcaption>フォルダ（作品）を長押ししたところ。</figcaption></figure>
   </div>
+  <h3>表紙（サムネイル）を自分で作る</h3>
+  <p>一覧の表紙が気に入らないときは、読んでいるページの好きな部分を切り取って表紙にできます。</p>
+  <ol class="steps">
+    <li><span class="num">1</span><span>表紙にしたいページを開き、画面の中央をタップしてメニューを出します。右上の<b class="ui">⋮</b>（表示設定）を開き、<b class="ui">📚 この画像をサムネイルにする</b>を押します。</span></li>
+    <li><span class="num">2</span><span>赤い枠の辺にある丸をドラッグして、切り取る範囲を決めます。<b class="ui">🔄 90°回転</b>で向きを変えられ、<b class="ui">📐 ガイド枠サイズ</b>で枠の縦横比（新書判・B6判・四六判）を選べます。<b class="ui">📋 コピー画像</b>を押すと、ほかのアプリでコピーした画像を使えます。</span></li>
+    <li><span class="num">3</span><span>どこの表紙にするかを選びます。<b class="ui">ファイルのサムネイル</b>はその巻、<b class="ui">フォルダのサムネイル</b>は作品（巻が入ったフォルダ）の表紙です。両方に付けることもできます。</span></li>
+    <li><span class="num">4</span><span><b class="ui">保存</b>を押すと、一覧の表紙が変わります。</span></li>
+  </ol>
+  <div class="shots">
+    <figure><span class="phone"><img src="img/63_thumb_button.webp" alt="この画像をサムネイルにするボタン" loading="lazy"></span><figcaption>表示設定の下の方にあります。</figcaption></figure>
+    <figure><span class="phone"><img src="img/64_thumb_crop.webp" alt="サムネイルの切り取り画面" loading="lazy"></span><figcaption>①枠で範囲を決め、②どこの表紙にするかを選び、③保存します。</figcaption></figure>
+    <figure><span class="phone"><img src="img/65_thumb_result.webp" alt="表紙が変わった作品一覧" loading="lazy"></span><figcaption>作品の表紙が、切り取った絵に変わりました。</figcaption></figure>
+  </div>
+  <div class="note"><strong>ヒント</strong>本を長押しして<b class="ui">🖼 このサムネイルをフォルダに設定</b>を押すと、その巻の表紙を作品の表紙にできます。フォルダを長押しして<b class="ui">⬆️ サムネイルを親フォルダにも適用</b>を押すと、そのフォルダの表紙を一つ上のフォルダにも使えます。元に戻すときは、長押しして<b class="ui">🗑 ファイルのサムネイルを削除</b>（フォルダなら<b class="ui">🗑 フォルダのサムネイルを削除</b>）を押します。CFSP サーバーの<b class="ui">サムネイルを作り直す</b>では、自分で作った表紙は変わりません。</div>
+  <h3>そのほかの整理</h3>
   <div class="table-wrap"><table>
     <tr><th>やりたいこと</th><th>操作</th></tr>
     <tr><td>読書状態を変える</td><td>本を長押しして、未読・読書中・既読を選びます。フォルダの中の本をまとめて変えるときは、メニューの<b class="ui">全ファイルの状態を設定</b>を使います。</td></tr>
     <tr><td>巻数の表示を直す</td><td>本を長押しして<b class="ui">🔢 巻数情報を編集</b>。単巻・範囲（例：1〜3巻）・自由な文字（外伝など）から選べます。</td></tr>
     <tr><td>作品名・著者名を直す</td><td>フォルダを長押しして<b class="ui">✏️ タイトル編集</b>。<b class="ui">自動判定に戻す</b>で元に戻せます。</td></tr>
-    <tr><td>表紙（サムネイル）を変える</td><td>読んでいるページで、表示設定の<b class="ui">📚 この画像をサムネイルにする</b>。枠を動かして切り取る範囲を決めます。本を長押しして<b class="ui">このサムネイルをフォルダに設定</b>を押すと、その巻の表紙を作品の表紙にできます。</td></tr>
     <tr><td>表紙が出ていない本を作る</td><td>メニューの<b class="ui">サムネイルを取得</b>。CFSP サーバーなら<b class="ui">サムネイルを作り直す</b>で、サーバーがまとめて作り直します。</td></tr>
     <tr><td>見たくない本を隠す</td><td>長押しして<b class="ui">🙈 非表示にする</b>。メニューの<b class="ui">非表示ファイルを表示</b>で、隠した本を出して元に戻せます。</td></tr>
     <tr><td>読み込みがおかしい本を直す</td><td>長押しして<b class="ui">🧹 キャッシュと履歴をクリア</b>。読み込み直します。</td></tr>
